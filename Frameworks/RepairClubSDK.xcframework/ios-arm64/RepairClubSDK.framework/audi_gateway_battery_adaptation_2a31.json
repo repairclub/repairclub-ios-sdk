@@ -1,0 +1,405 @@
+{
+  "schema_version": "0.3-draft",
+  "id": "audi.gateway.battery_adaptation.2a31",
+  "name": "Battery adaptation",
+  "category": "battery",
+  "summary": "Write the new battery's capacity, type, maker and serial to the gateway (2A31). Audi MQB / MLB evo UDS gateways before SFD.",
+  "modules": {
+    "gateway": {
+      "index": 0,
+      "ecu_id": 0,
+      "name": "Gateway",
+      "technical_name": "J533",
+      "request_id": "0x710",
+      "reply_id": "0x77a",
+      "reply_id_mask": "0x7ff",
+      "gateway_byte": 0,
+      "gateway_type": 0,
+      "options_bitmask": "0x0",
+      "accessory_byte": "0x0",
+      "gw_request_id": null,
+      "gw_reply_id": null,
+      "associated_bus": 0,
+      "timeout": 500,
+      "data": null
+    },
+    "obd": {
+      "index": 2,
+      "ecu_id": 0,
+      "name": "Engine (OBD)",
+      "technical_name": "OBD",
+      "request_id": "0x7e0",
+      "reply_id": "0x7e8",
+      "reply_id_mask": "0x7ff",
+      "gateway_byte": 0,
+      "gateway_type": 0,
+      "options_bitmask": "0x0",
+      "accessory_byte": "0x0",
+      "gw_request_id": null,
+      "gw_reply_id": null,
+      "associated_bus": 0,
+      "timeout": 300,
+      "data": null
+    }
+  },
+  "bus": {
+    "index": 0,
+    "bus_id": 0,
+    "type": "CAN",
+    "bitrate": "500000",
+    "addr_width": 11,
+    "high_pin": 6,
+    "low_pin": 14,
+    "obd_type": "physical",
+    "obd_type_ext": "COMM_ACTIVE",
+    "keywords": null,
+    "request_minimum_delay": 50,
+    "request_attempts": 1,
+    "bus_settings": 0
+  },
+  "data": {
+    "gateway_variant": {
+      "module": "gateway",
+      "request": "22 F1 9E",
+      "positive_prefix": "62 F1 9E",
+      "fields": [
+        {
+          "name": "odx_name",
+          "label": "Gateway variant",
+          "offset": 0,
+          "type": "ascii_z"
+        }
+      ]
+    },
+    "battery_record": {
+      "module": "gateway",
+      "request": "22 2A 31",
+      "positive_prefix": "62 2A 31",
+      "fields": [
+        {
+          "name": "capacity_ah",
+          "label": "Capacity",
+          "offset": 0,
+          "type": "u8",
+          "unit": "Ah"
+        },
+        {
+          "name": "technology",
+          "label": "Technology",
+          "offset": 1,
+          "type": "u8",
+          "enum": "battery_technology"
+        },
+        {
+          "name": "manufacturer",
+          "label": "Maker code",
+          "offset": 2,
+          "type": "ascii",
+          "length": 3
+        },
+        {
+          "name": "serial_number",
+          "label": "Serial",
+          "offset": 5,
+          "type": "ascii",
+          "length": 10
+        }
+      ]
+    },
+    "engine_speed": {
+      "module": "obd",
+      "request": "01 0C",
+      "positive_prefix": "41 0C",
+      "fields": [
+        {
+          "name": "rpm",
+          "label": "Engine speed",
+          "offset": 0,
+          "type": "u16be",
+          "scale": 0.25,
+          "unit": "rpm"
+        }
+      ]
+    },
+    "module_voltage": {
+      "module": "obd",
+      "request": "01 42",
+      "positive_prefix": "41 42",
+      "fields": [
+        {
+          "name": "volts",
+          "label": "Battery voltage",
+          "offset": 0,
+          "type": "u16be",
+          "scale": 0.001,
+          "unit": "V"
+        }
+      ]
+    }
+  },
+  "enums": {
+    "battery_technology": {
+      "0": "Wet (flooded)",
+      "1": "AGM (fleece)",
+      "2": "Spiral-wound 6 V",
+      "3": "Spiral-wound 12 V",
+      "4": "Ultracap",
+      "5": "Gel",
+      "6": "Lithium-ion",
+      "7": "EFB",
+      "8": "Binary AGM",
+      "9": "EFB+",
+      "15": "Unknown"
+    },
+    "vendor_codes": {
+      "VAO": "Varta (OEM tool spelling)",
+      "VA0": "Varta (VCDS spelling)",
+      "JCB": "JCI / Clarios",
+      "EMC": "JCI / Clarios",
+      "TU3": "Exide",
+      "MLA": "Moll",
+      "BA2": "Banner",
+      "EPN": "East Penn",
+      "5DO": "JFF / Baoding",
+      "UM5": "Akuma",
+      "CHA": "Champion"
+    }
+  },
+  "steps": [
+    {
+      "id": "before_start",
+      "type": "confirm",
+      "title": "Before you start",
+      "items": [
+        "Ignition on, engine off.",
+        "Connect a battery maintainer if you have one."
+      ],
+      "warnings": [
+        "The adaptation overwrites the stored battery data."
+      ]
+    },
+    {
+      "id": "identify",
+      "type": "read",
+      "title": "Identify gateway",
+      "data": [
+        "gateway_variant"
+      ],
+      "store_as": "gw",
+      "on_fail": "stop",
+      "fail_text": "The gateway didn't answer 22 F1 9E."
+    },
+    {
+      "id": "gateway_gate",
+      "type": "checks",
+      "title": "Gateway check",
+      "checks": [
+        {
+          "label": "Not an SFD gateway",
+          "data": "gw.odx_name",
+          "op": "not_in",
+          "fail_text": "This gateway needs VW online access (SFD). Not possible offline.",
+          "severity": "stop",
+          "value": [
+            "EV_GatewMQB2020",
+            "EV_GatewMQB2020Class",
+            "EV_GatewMQBwBL",
+            "EV_GatewICAS1MEB",
+            "EV_GatewICAS1MEBUNECE"
+          ]
+        },
+        {
+          "label": "Variant tried before",
+          "data": "gw.odx_name",
+          "op": "in",
+          "fail_text": "This gateway variant hasn't been tried. Continue only if you're testing it.",
+          "severity": "confirm",
+          "value": [
+            "EV_Gatew31xAU65x",
+            "EV_CGateCONTIAU491"
+          ]
+        }
+      ],
+      "confirm": [],
+      "action": "Continue"
+    },
+    {
+      "id": "read_before",
+      "type": "read",
+      "title": "Stored battery",
+      "data": [
+        "battery_record"
+      ],
+      "store_as": "before",
+      "on_fail": "stop",
+      "fail_text": "The gateway didn't answer the battery record read (22 2A 31)."
+    },
+    {
+      "id": "what_changed",
+      "type": "choice",
+      "title": "What changed",
+      "text": "Stored: {before.capacity_ah} Ah {before.technology}, maker {before.manufacturer}, serial {before.serial_number}.",
+      "options": [
+        {
+          "value": "same",
+          "label": "New battery, same capacity and type",
+          "sets": {
+            "same_battery": true
+          }
+        },
+        {
+          "value": "change",
+          "label": "New battery, different capacity or type"
+        },
+        {
+          "value": "cancel",
+          "label": "Cancel",
+          "goto": "cancelled"
+        }
+      ]
+    },
+    {
+      "id": "battery_label",
+      "type": "input",
+      "title": "Battery label",
+      "fields": [
+        {
+          "name": "capacity_ah",
+          "label": "Capacity",
+          "type": "number",
+          "unit": "Ah",
+          "min": 35,
+          "max": 110,
+          "default_from": "before.capacity_ah",
+          "skip_if": "same_battery"
+        },
+        {
+          "name": "technology",
+          "label": "Technology",
+          "type": "enum",
+          "enum": "battery_technology",
+          "default_from": "before.technology",
+          "skip_if": "same_battery",
+          "help": "Factory AGM is Fleece, not Binary AGM. Flooded is Wet."
+        },
+        {
+          "name": "manufacturer",
+          "label": "Maker code",
+          "type": "enum",
+          "enum": "vendor_codes",
+          "allow_other": true,
+          "length": 3,
+          "pattern": "^[A-Z0-9]{3}$",
+          "default_from": "before.manufacturer",
+          "help": "3 characters on the label, e.g. VA0 or JCB."
+        },
+        {
+          "name": "serial_number",
+          "label": "Serial",
+          "type": "text",
+          "length": 10,
+          "pattern": "^[A-Z0-9]{10}$",
+          "must_differ_from": "before.serial_number",
+          "help": "10 characters, without the maker code. The gateway treats a new serial as a new battery."
+        }
+      ]
+    },
+    {
+      "id": "checks",
+      "type": "checks",
+      "title": "Check conditions",
+      "checks": [
+        {
+          "label": "Engine off",
+          "data": "engine_speed.rpm",
+          "op": "==",
+          "fail_text": "The engine is running. Switch it off, ignition on.",
+          "severity": "stop",
+          "value": 0
+        },
+        {
+          "label": "Battery voltage 12.0-15.5 V",
+          "data": "module_voltage.volts",
+          "op": "between",
+          "fail_text": "Battery voltage is outside 12.0-15.5 V.",
+          "severity": "confirm",
+          "value": [
+            12.0,
+            15.5
+          ]
+        }
+      ],
+      "confirm": [
+        "Ignition on, engine off."
+      ],
+      "action": "Write"
+    },
+    {
+      "id": "session",
+      "type": "request",
+      "title": "Open extended session",
+      "module": "gateway",
+      "request": "10 03",
+      "positive_prefix": "50 03",
+      "timeout_ms": 2000
+    },
+    {
+      "id": "write",
+      "type": "write",
+      "title": "Write battery record",
+      "module": "gateway",
+      "request": "2E 2A 31 {input.capacity_ah:u8} {input.technology:u8} {input.manufacturer:ascii3} {input.serial_number:ascii10}",
+      "positive_prefix": "6E 2A 31",
+      "timeout_ms": 6000,
+      "nrc": {
+        "22": "The gateway refused the write (conditions not correct). On newer cars this usually means VW online access (SFD) is needed.",
+        "31": "A value is out of range, or this gateway doesn't support this record.",
+        "33": "Security access required. Not expected on this car; report it."
+      },
+      "detail": "Capacity, technology, maker code, serial."
+    },
+    {
+      "id": "verify",
+      "type": "verify",
+      "title": "Verify",
+      "data": [
+        "battery_record"
+      ],
+      "store_as": "after",
+      "pass_if": {
+        "all": [
+          {
+            "data": "after.serial_number",
+            "op": "==",
+            "ref": "input.serial_number"
+          },
+          {
+            "data": "after.capacity_ah",
+            "op": "==",
+            "ref": "input.capacity_ah"
+          },
+          {
+            "data": "after.technology",
+            "op": "==",
+            "ref": "input.technology"
+          }
+        ]
+      },
+      "fail_text": "The gateway's battery record doesn't match what was written."
+    },
+    {
+      "id": "done",
+      "type": "result",
+      "title": "Done",
+      "outcome": "done",
+      "text": "Battery adapted: {after.capacity_ah} Ah {after.technology}, {after.manufacturer} {after.serial_number}. Start/stop may stay off until the battery has charged."
+    },
+    {
+      "id": "cancelled",
+      "type": "result",
+      "title": "Cancelled",
+      "outcome": "cancelled",
+      "text": "Nothing was written to the car."
+    }
+  ]
+}

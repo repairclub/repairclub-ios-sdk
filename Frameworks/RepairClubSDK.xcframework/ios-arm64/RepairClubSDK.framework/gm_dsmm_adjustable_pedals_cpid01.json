@@ -1,0 +1,90 @@
+{
+  "schema_version": "0.1-draft",
+  "id": "gm.dsmm.adjustable_pedals.cpid01",
+  "name": "Adjustable pedals",
+  "category": "body",
+  "summary": "Move the power pedals forward or rearward for one second.",
+  "source": "vehicle_param_workspace/routines/gm/2020_acadia/controls.csv",
+  "module": {
+    "index": 7,
+    "ecu_id": 62,
+    "name": "Seat Memory Control Module - Driver",
+    "technical_name": "DSMM",
+    "request_id": "0x25d",
+    "reply_id": "0x55d",
+    "reply_id_mask": "0x0ff",
+    "gateway_byte": 0,
+    "gateway_type": 0,
+    "options_bitmask": "0x0",
+    "accessory_byte": "0x0",
+    "gw_request_id": null,
+    "gw_reply_id": null,
+    "associated_bus": 1,
+    "timeout": 300,
+    "data": null
+  },
+  "bus": {
+    "index": 1,
+    "bus_id": 4,
+    "type": "CAN",
+    "bitrate": "33000",
+    "addr_width": 29,
+    "high_pin": 1,
+    "low_pin": 9,
+    "obd_type": "physical",
+    "obd_type_ext": "COMM_ACTIVE",
+    "keywords": null,
+    "request_minimum_delay": 200,
+    "request_attemps": 1,
+    "bus_settings": 0
+  },
+  "preconditions": [
+    "Ignition on, engine off, Park.",
+    "Vehicle has power adjustable pedals.",
+    "Feet clear of the pedals."
+  ],
+  "session": {
+    "request": "10 03",
+    "positive_prefix": "50",
+    "keepalive": {
+      "request": "3E",
+      "interval_ms": 2000,
+      "expects_reply": true
+    },
+    "exit": {
+      "request": "20",
+      "positive_prefix": "60"
+    }
+  },
+  "control": {
+    "request": "AE 01 00 08 00 {value}",
+    "positive_prefix": "EE 01",
+    "input": {
+      "type": "choice",
+      "options": [
+        {
+          "value": "08",
+          "label": "Forward"
+        },
+        {
+          "value": "04",
+          "label": "Rearward"
+        }
+      ]
+    },
+    "hold": {
+      "mode": "pulse",
+      "ms": 1000
+    },
+    "release": {
+      "request": "AE 00",
+      "positive_prefix": "EE"
+    }
+  },
+  "nrc": {
+    "12": "Wrong length or format. The control bytes may be wrong for this module; record it.",
+    "22": "Conditions not correct. Check the preconditions (ignition, gear, speed) and retry once.",
+    "31": "The module rejected this CPID or value (request out of range). Record it: the bytes may be wrong.",
+    "E3": "Device control limits exceeded: the module refused because one of its own limits (speed, voltage, gear) isn't met."
+  }
+}

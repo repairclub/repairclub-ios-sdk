@@ -1,0 +1,79 @@
+{
+  "schema_version": "0.1-draft",
+  "id": "ford.acm.fm_tune.61a1",
+  "name": "FM tune",
+  "category": "audio",
+  "summary": "Tune the radio to an FM frequency.",
+  "source": "vehicle_param_workspace/routines/ford/2018_f150_35eb/outputs.csv",
+  "module": {
+    "index": 4,
+    "ecu_id": 74,
+    "name": "Audio Control Module",
+    "technical_name": "ACM",
+    "request_id": "0x727",
+    "reply_id": "0x72f",
+    "reply_id_mask": "0x7ff",
+    "gateway_byte": 0,
+    "gateway_type": 0,
+    "options_bitmask": "0x0",
+    "accessory_byte": "0x0",
+    "gw_request_id": null,
+    "gw_reply_id": null,
+    "associated_bus": 1,
+    "timeout": 150,
+    "data": null
+  },
+  "bus": {
+    "index": 1,
+    "bus_id": 18,
+    "type": "CAN",
+    "bitrate": "500000",
+    "addr_width": 11,
+    "high_pin": 3,
+    "low_pin": 11,
+    "obd_type": "physical",
+    "obd_type_ext": "COMM_ACTIVE11BIT",
+    "keywords": null,
+    "request_minimum_delay": 70,
+    "request_attemps": 1,
+    "bus_settings": 0,
+    "status": "active"
+  },
+  "preconditions": [
+    "Ignition on, engine off.",
+    "Radio on, FM band selected.",
+    "Note the station shown on the radio before you start."
+  ],
+  "warnings": [],
+  "session": {
+    "request": "10 03",
+    "positive_prefix": "50 03",
+    "keepalive": { "request": "3E 80", "interval_ms": 2000, "expects_reply": false },
+    "exit": { "request": "10 01", "positive_prefix": "50 01" }
+  },
+  "feedback": {
+    "request": "22 61 A1",
+    "positive_prefix": "62 61 A1",
+    "label": "Tuned frequency"
+  },
+  "control": {
+    "request": "2F 61 A1 03 {value}",
+    "positive_prefix": "6F 61 A1",
+    "input": {
+      "type": "number",
+      "label": "Frequency",
+      "unit": "MHz",
+      "min": 87.9,
+      "max": 107.9,
+      "step": 0.2,
+      "default": 101.1,
+      "encode": { "offset": 87.5, "resolution": 0.1, "size": 1 }
+    },
+    "hold": { "mode": "until_release", "max_ms": 60000 },
+    "release": { "request": "2F 61 A1 00", "positive_prefix": "6F 61 A1" }
+  },
+  "nrc": {
+    "31": "The ACM rejected DID 61A1 or this value (request out of range). Check the encoding against the 61A1 read.",
+    "33": "Security access required. Stop and record it; do not guess a key."
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "schema_version": "0.3-draft",
+  "id": "bmw.pm.battery_registration.3b02",
+  "name": "Battery registration (power module)",
+  "category": "battery",
+  "summary": "Tell the E65 / E66 power module the battery was changed (3B 02 01). K-line.",
+  "modules": {
+    "pm": {
+      "index": 0,
+      "ecu_id": 0,
+      "name": "Power Module",
+      "technical_name": "PM",
+      "request_id": "0xc043f1",
+      "reply_id": "0xc0f143",
+      "reply_id_mask": "0xc0ffff",
+      "gateway_byte": 0,
+      "gateway_type": 0,
+      "options_bitmask": "0x0",
+      "accessory_byte": "0x0",
+      "gw_request_id": null,
+      "gw_reply_id": null,
+      "associated_bus": 1,
+      "timeout": 500,
+      "data": null
+    }
+  },
+  "bus": {
+    "index": 1,
+    "bus_id": 1,
+    "type": "KWP200_FAST_INIT",
+    "bitrate": "10400",
+    "addr_width": null,
+    "high_pin": 7,
+    "low_pin": 15,
+    "obd_type": "physical",
+    "obd_type_ext": "COMM_ACTIVE",
+    "keywords": null,
+    "request_minimum_delay": 100,
+    "request_attempts": 1,
+    "bus_settings": 0
+  },
+  "steps": [
+    {
+      "id": "before_start",
+      "type": "confirm",
+      "title": "Before you start",
+      "items": [
+        "Ignition on, engine off.",
+        "Connect a battery maintainer if you have one.",
+        "New battery fitted and connected."
+      ],
+      "warnings": [
+        "The registration can't be undone.",
+        "K-line. Routines haven't been run over K-line from our tool yet."
+      ]
+    },
+    {
+      "id": "register",
+      "type": "write",
+      "title": "Register",
+      "module": "pm",
+      "request": "3B 02 01",
+      "positive_prefix": "7B 02",
+      "timeout_ms": 2000
+    },
+    {
+      "id": "done",
+      "type": "result",
+      "title": "Done",
+      "outcome": "done",
+      "text": "The power module accepted the battery change."
+    },
+    {
+      "id": "cancelled",
+      "type": "result",
+      "title": "Cancelled",
+      "outcome": "cancelled",
+      "text": "Nothing was written to the car."
+    }
+  ]
+}

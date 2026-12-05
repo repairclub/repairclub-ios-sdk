@@ -1,0 +1,193 @@
+{
+  "schema_version": "0.3-draft",
+  "id": "bmw.dme.battery_registration.kwp3130",
+  "name": "Battery registration",
+  "category": "battery",
+  "summary": "Register a new battery with a KWP2000 engine controller (31 30, first block 00 10 00). E-series and MINI R5x on D-CAN.",
+  "modules": {
+    "dme": {
+      "index": 0,
+      "ecu_id": 0,
+      "name": "Engine Control Module",
+      "technical_name": "DME",
+      "request_id": "0x6f1",
+      "reply_id": "0x612",
+      "reply_id_mask": "0x7ff",
+      "gateway_byte": 18,
+      "gateway_type": 2,
+      "options_bitmask": "0x2",
+      "accessory_byte": "0x12",
+      "gw_request_id": null,
+      "gw_reply_id": null,
+      "associated_bus": 0,
+      "timeout": 300,
+      "data": null
+    },
+    "obd": {
+      "index": 2,
+      "ecu_id": 0,
+      "name": "Engine (OBD)",
+      "technical_name": "OBD",
+      "request_id": "0x7e0",
+      "reply_id": "0x7e8",
+      "reply_id_mask": "0x7ff",
+      "gateway_byte": 0,
+      "gateway_type": 0,
+      "options_bitmask": "0x0",
+      "accessory_byte": "0x0",
+      "gw_request_id": null,
+      "gw_reply_id": null,
+      "associated_bus": 0,
+      "timeout": 300,
+      "data": null
+    }
+  },
+  "bus": {
+    "index": 0,
+    "bus_id": 0,
+    "type": "CAN",
+    "bitrate": "500000",
+    "addr_width": 11,
+    "high_pin": 6,
+    "low_pin": 14,
+    "obd_type": "physical",
+    "obd_type_ext": "COMM_ACTIVE",
+    "keywords": null,
+    "request_minimum_delay": 50,
+    "request_attempts": 1,
+    "bus_settings": 0
+  },
+  "data": {
+    "engine_speed": {
+      "module": "obd",
+      "request": "01 0C",
+      "positive_prefix": "41 0C",
+      "fields": [
+        {
+          "name": "rpm",
+          "label": "Engine speed",
+          "offset": 0,
+          "type": "u16be",
+          "scale": 0.25,
+          "unit": "rpm"
+        }
+      ]
+    },
+    "module_voltage": {
+      "module": "obd",
+      "request": "01 42",
+      "positive_prefix": "41 42",
+      "fields": [
+        {
+          "name": "volts",
+          "label": "Battery voltage",
+          "offset": 0,
+          "type": "u16be",
+          "scale": 0.001,
+          "unit": "V"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "before_start",
+      "type": "confirm",
+      "title": "Before you start",
+      "items": [
+        "Ignition on, engine off.",
+        "Connect a battery maintainer if you have one.",
+        "New battery fitted and connected."
+      ],
+      "warnings": [
+        "The registration can't be undone.",
+        "Only D-CAN cars (from about 2007). K-line cars aren't supported."
+      ]
+    },
+    {
+      "id": "what_changed",
+      "type": "choice",
+      "title": "What changed",
+      "text": "A capacity or type change also needs coding in the BMW programming system, which this tool doesn't do.",
+      "options": [
+        {
+          "value": "same",
+          "label": "Same capacity and type"
+        },
+        {
+          "value": "changed",
+          "label": "Different capacity or type",
+          "sets": {
+            "coding_required": true
+          }
+        },
+        {
+          "value": "cancel",
+          "label": "Cancel",
+          "goto": "cancelled"
+        }
+      ]
+    },
+    {
+      "id": "checks",
+      "type": "checks",
+      "title": "Check conditions",
+      "checks": [
+        {
+          "label": "Engine off",
+          "data": "engine_speed.rpm",
+          "op": "==",
+          "fail_text": "The engine is running. Switch it off, ignition on.",
+          "severity": "stop",
+          "value": 0
+        },
+        {
+          "label": "Battery voltage 12.0-15.5 V",
+          "data": "module_voltage.volts",
+          "op": "between",
+          "fail_text": "Battery voltage is outside 12.0-15.5 V.",
+          "severity": "confirm",
+          "value": [
+            12.0,
+            15.5
+          ]
+        }
+      ],
+      "confirm": [
+        "The new battery is fitted."
+      ],
+      "action": "Register"
+    },
+    {
+      "id": "register",
+      "type": "routine",
+      "title": "Register",
+      "module": "dme",
+      "request": "31 30 00 10 00",
+      "positive_prefix": "71 30",
+      "timeout_ms": 6000,
+      "nrc": {
+        "22": "Conditions not correct: engine running, PAD mode off, or no battery sensor communication.",
+        "31": "This engine controller doesn't support this routine. The car likely uses another style.",
+        "33": "Security access denied. Not expected; report this vehicle."
+      }
+    },
+    {
+      "id": "done",
+      "type": "result",
+      "title": "Done",
+      "outcome": "done",
+      "text": "The module accepted the registration. This style has no read-back.",
+      "append_if": {
+        "coding_required": "The capacity or type changed, so the car also needs vehicle-order coding ('Battery') in the BMW programming system. This tool doesn't code."
+      }
+    },
+    {
+      "id": "cancelled",
+      "type": "result",
+      "title": "Cancelled",
+      "outcome": "cancelled",
+      "text": "Nothing was written to the car."
+    }
+  ]
+}

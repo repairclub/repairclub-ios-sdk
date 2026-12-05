@@ -1,0 +1,392 @@
+{
+  "schema_version": "0.3-draft",
+  "id": "bmw.dme.battery_registration_lithium.f300",
+  "name": "Lithium battery registration",
+  "category": "battery",
+  "summary": "Register a new 12 V lithium battery on the M5 / M8 (F90-F93): checks the battery electronics, registers (F300) and restarts the engine controller.",
+  "modules": {
+    "dme": {
+      "index": 0,
+      "ecu_id": 0,
+      "name": "Engine Control Module",
+      "technical_name": "DME",
+      "request_id": "0x6f1",
+      "reply_id": "0x612",
+      "reply_id_mask": "0x7ff",
+      "gateway_byte": 18,
+      "gateway_type": 2,
+      "options_bitmask": "0x2",
+      "accessory_byte": "0x12",
+      "gw_request_id": null,
+      "gw_reply_id": null,
+      "associated_bus": 0,
+      "timeout": 300,
+      "data": null
+    },
+    "bdc": {
+      "index": 1,
+      "ecu_id": 0,
+      "name": "Body Domain Controller",
+      "technical_name": "BDC",
+      "request_id": "0x6f1",
+      "reply_id": "0x640",
+      "reply_id_mask": "0x7ff",
+      "gateway_byte": 64,
+      "gateway_type": 2,
+      "options_bitmask": "0x2",
+      "accessory_byte": "0x40",
+      "gw_request_id": null,
+      "gw_reply_id": null,
+      "associated_bus": 0,
+      "timeout": 300,
+      "data": null
+    }
+  },
+  "bus": {
+    "index": 0,
+    "bus_id": 0,
+    "type": "CAN",
+    "bitrate": "500000",
+    "addr_width": 11,
+    "high_pin": 6,
+    "low_pin": 14,
+    "obd_type": "physical",
+    "obd_type_ext": "COMM_ACTIVE",
+    "keywords": null,
+    "request_minimum_delay": 50,
+    "request_attempts": 1,
+    "bus_settings": 0
+  },
+  "data": {
+    "battery_history": {
+      "module": "dme",
+      "request": "22 40 AA",
+      "positive_prefix": "62 40 AA",
+      "fields": [
+        {
+          "name": "change_count",
+          "label": "Battery changes",
+          "offset": 0,
+          "type": "u8"
+        },
+        {
+          "name": "km_last_change",
+          "label": "Last change",
+          "offset": 1,
+          "type": "u16be",
+          "scale": 10,
+          "unit": "km"
+        },
+        {
+          "name": "km_previous_change",
+          "label": "Previous change",
+          "offset": 3,
+          "type": "u16be",
+          "scale": 10,
+          "unit": "km"
+        },
+        {
+          "name": "days_last_change",
+          "label": "Last change day",
+          "offset": 5,
+          "type": "u16be",
+          "display": false
+        },
+        {
+          "name": "days_previous_change",
+          "label": "Previous change day",
+          "offset": 7,
+          "type": "u16be",
+          "display": false
+        }
+      ]
+    },
+    "battery_capacity_type": {
+      "module": "dme",
+      "request": "22 40 A9",
+      "positive_prefix": "62 40 A9",
+      "fields": [
+        {
+          "name": "capacity_registered",
+          "label": "Registered",
+          "offset": 0,
+          "type": "u8",
+          "unit": "Ah"
+        },
+        {
+          "name": "type_registered",
+          "label": "Registered type",
+          "offset": 1,
+          "type": "u8",
+          "enum": "battery_type"
+        },
+        {
+          "name": "capacity_original",
+          "label": "Original",
+          "offset": 2,
+          "type": "u8",
+          "unit": "Ah"
+        },
+        {
+          "name": "type_original",
+          "label": "Original type",
+          "offset": 3,
+          "type": "u8",
+          "enum": "battery_type"
+        },
+        {
+          "name": "capacity_measured",
+          "label": "Measured",
+          "offset": 4,
+          "type": "u8",
+          "unit": "Ah"
+        },
+        {
+          "name": "capacity_measured_quality",
+          "label": "Measured confidence",
+          "offset": 5,
+          "type": "u8",
+          "add": -126,
+          "unit": "%"
+        },
+        {
+          "name": "type_detected",
+          "label": "Detected type",
+          "offset": 6,
+          "type": "u8",
+          "enum": "battery_type"
+        },
+        {
+          "name": "type_detected_quality",
+          "label": "Detected confidence",
+          "offset": 7,
+          "type": "u8",
+          "add": -126,
+          "unit": "%"
+        },
+        {
+          "name": "wrong_battery",
+          "label": "Wrong battery flag",
+          "offset": 8,
+          "type": "u8",
+          "display": false
+        }
+      ]
+    },
+    "battery_ident": {
+      "module": "dme",
+      "request": "22 40 C5",
+      "positive_prefix": "62 40 C5",
+      "fields": [
+        {
+          "name": "hw_version",
+          "label": "Sensor hardware",
+          "offset": 0,
+          "type": "hex",
+          "length": 2
+        },
+        {
+          "name": "sw_version",
+          "label": "Sensor software",
+          "offset": 2,
+          "type": "hex",
+          "length": 2
+        },
+        {
+          "name": "serial",
+          "label": "Battery serial",
+          "offset": 4,
+          "type": "hex",
+          "length": 5,
+          "reverse": true
+        },
+        {
+          "name": "assembly",
+          "label": "Assembly number",
+          "offset": 9,
+          "type": "hex",
+          "length": 4,
+          "display": false
+        }
+      ]
+    },
+    "engine_speed": {
+      "module": "dme",
+      "request": "22 48 07",
+      "positive_prefix": "62 48 07",
+      "fields": [
+        {
+          "name": "rpm",
+          "label": "Engine speed",
+          "offset": 0,
+          "type": "s16be",
+          "scale": 0.5,
+          "unit": "rpm"
+        }
+      ]
+    },
+    "vehicle_state": {
+      "module": "bdc",
+      "request": "22 25 31",
+      "positive_prefix": "62 25 31",
+      "fields": [
+        {
+          "name": "pwf_state",
+          "label": "Vehicle state",
+          "offset": 0,
+          "type": "u8",
+          "enum": "pwf_state"
+        }
+      ]
+    }
+  },
+  "enums": {
+    "battery_type": {
+      "0": "Unknown",
+      "1": "Lead-acid",
+      "2": "AGM",
+      "3": "Lithium-ion",
+      "4": "Double-layer capacitor",
+      "5": "EFB"
+    },
+    "pwf_state": {
+      "1": "Parking (power system not OK)",
+      "2": "Parking (power system OK)",
+      "3": "Stationary, customer not in vehicle",
+      "5": "Residing",
+      "7": "PAD mode",
+      "8": "Establishing drive readiness",
+      "10": "Driving",
+      "12": "Ending drive readiness",
+      "14": "Not available"
+    }
+  },
+  "steps": [
+    {
+      "id": "before_start",
+      "type": "confirm",
+      "title": "Before you start",
+      "items": [
+        "Engine off, ignition on (PAD mode).",
+        "New lithium battery fitted and connected."
+      ],
+      "warnings": [
+        "The registration can't be undone."
+      ]
+    },
+    {
+      "id": "read_before",
+      "type": "read",
+      "title": "Stored battery",
+      "data": [
+        "battery_history",
+        "battery_capacity_type",
+        "battery_ident"
+      ],
+      "store_as": "before",
+      "on_fail": "stop",
+      "fail_text": "The engine controller didn't answer the lithium battery reads."
+    },
+    {
+      "id": "checks",
+      "type": "checks",
+      "title": "Check conditions",
+      "checks": [
+        {
+          "label": "Battery electronics answer",
+          "data": "battery_ident.serial",
+          "op": "not_in",
+          "fail_text": "The battery serial is empty or FFFFFFFFFF. An M3/M4 lithium battery doesn't fit this car.",
+          "severity": "stop",
+          "value": [
+            "0000000000",
+            "FFFFFFFFFF"
+          ]
+        },
+        {
+          "label": "Engine off",
+          "data": "engine_speed.rpm",
+          "op": "==",
+          "fail_text": "The engine is running.",
+          "severity": "stop",
+          "value": 0
+        },
+        {
+          "label": "PAD mode",
+          "data": "vehicle_state.pwf_state",
+          "op": "==",
+          "fail_text": "The car isn't in PAD mode.",
+          "severity": "confirm",
+          "value": 7
+        }
+      ],
+      "confirm": [
+        "The new battery is fitted."
+      ],
+      "action": "Register"
+    },
+    {
+      "id": "register",
+      "type": "routine",
+      "title": "Register",
+      "module": "dme",
+      "request": "31 01 F3 00 A5",
+      "positive_prefix": "71 01 F3 00",
+      "timeout_ms": 6000,
+      "nrc": {
+        "22": "Conditions not correct: engine running, PAD mode off, or no battery sensor communication.",
+        "31": "This engine controller doesn't support this routine. The car likely uses another style.",
+        "33": "Security access denied. Not expected; report this vehicle."
+      }
+    },
+    {
+      "id": "restart",
+      "type": "request",
+      "title": "Restart the engine controller",
+      "module": "dme",
+      "request": "11 01",
+      "positive_prefix": "51 01",
+      "timeout_ms": 3000
+    },
+    {
+      "id": "settle",
+      "type": "wait",
+      "title": "Wait for the restart",
+      "ms": 5000,
+      "detail": "The engine controller restarts before the history can be read."
+    },
+    {
+      "id": "verify",
+      "type": "verify",
+      "title": "Verify",
+      "data": [
+        "battery_history"
+      ],
+      "store_as": "after",
+      "pass_if": {
+        "any": [
+          {
+            "data": "after.change_count",
+            "op": ">",
+            "ref": "before.change_count"
+          }
+        ]
+      },
+      "fail_text": "The change count didn't go up. The registration may not have taken."
+    },
+    {
+      "id": "done",
+      "type": "result",
+      "title": "Done",
+      "outcome": "done",
+      "text": "Lithium battery registered. Changes: {after.change_count}. Lock the car and let it sleep so the entry is stored."
+    },
+    {
+      "id": "cancelled",
+      "type": "result",
+      "title": "Cancelled",
+      "outcome": "cancelled",
+      "text": "Nothing was written to the car."
+    }
+  ]
+}
