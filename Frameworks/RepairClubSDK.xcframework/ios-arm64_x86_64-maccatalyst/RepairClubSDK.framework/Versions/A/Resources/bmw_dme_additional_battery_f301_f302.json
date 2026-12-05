@@ -1,0 +1,196 @@
+{
+  "schema_version": "0.3-draft",
+  "id": "bmw.dme.additional_battery.f301_f302",
+  "name": "Additional battery registration",
+  "category": "battery",
+  "summary": "Reset the additional battery's adaptation (F301) and register its change (F302), for engine controllers with an additional energy store.",
+  "modules": {
+    "dme": {
+      "index": 0,
+      "ecu_id": 0,
+      "name": "Engine Control Module",
+      "technical_name": "DME",
+      "request_id": "0x6f1",
+      "reply_id": "0x612",
+      "reply_id_mask": "0x7ff",
+      "gateway_byte": 18,
+      "gateway_type": 2,
+      "options_bitmask": "0x2",
+      "accessory_byte": "0x12",
+      "gw_request_id": null,
+      "gw_reply_id": null,
+      "associated_bus": 0,
+      "timeout": 300,
+      "data": null
+    },
+    "bdc": {
+      "index": 1,
+      "ecu_id": 0,
+      "name": "Body Domain Controller",
+      "technical_name": "BDC",
+      "request_id": "0x6f1",
+      "reply_id": "0x640",
+      "reply_id_mask": "0x7ff",
+      "gateway_byte": 64,
+      "gateway_type": 2,
+      "options_bitmask": "0x2",
+      "accessory_byte": "0x40",
+      "gw_request_id": null,
+      "gw_reply_id": null,
+      "associated_bus": 0,
+      "timeout": 300,
+      "data": null
+    }
+  },
+  "bus": {
+    "index": 0,
+    "bus_id": 0,
+    "type": "CAN",
+    "bitrate": "500000",
+    "addr_width": 11,
+    "high_pin": 6,
+    "low_pin": 14,
+    "obd_type": "physical",
+    "obd_type_ext": "COMM_ACTIVE",
+    "keywords": null,
+    "request_minimum_delay": 50,
+    "request_attempts": 1,
+    "bus_settings": 0
+  },
+  "data": {
+    "engine_speed": {
+      "module": "dme",
+      "request": "22 48 07",
+      "positive_prefix": "62 48 07",
+      "fields": [
+        {
+          "name": "rpm",
+          "label": "Engine speed",
+          "offset": 0,
+          "type": "s16be",
+          "scale": 0.5,
+          "unit": "rpm"
+        }
+      ]
+    },
+    "vehicle_state": {
+      "module": "bdc",
+      "request": "22 25 31",
+      "positive_prefix": "62 25 31",
+      "fields": [
+        {
+          "name": "pwf_state",
+          "label": "Vehicle state",
+          "offset": 0,
+          "type": "u8",
+          "enum": "pwf_state"
+        }
+      ]
+    }
+  },
+  "enums": {
+    "battery_type": {
+      "0": "Unknown",
+      "1": "Lead-acid",
+      "2": "AGM",
+      "3": "Lithium-ion",
+      "4": "Double-layer capacitor",
+      "5": "EFB"
+    },
+    "pwf_state": {
+      "1": "Parking (power system not OK)",
+      "2": "Parking (power system OK)",
+      "3": "Stationary, customer not in vehicle",
+      "5": "Residing",
+      "7": "PAD mode",
+      "8": "Establishing drive readiness",
+      "10": "Driving",
+      "12": "Ending drive readiness",
+      "14": "Not available"
+    }
+  },
+  "steps": [
+    {
+      "id": "before_start",
+      "type": "confirm",
+      "title": "Before you start",
+      "items": [
+        "Engine off, ignition on (PAD mode).",
+        "The additional (second) battery was replaced."
+      ],
+      "warnings": [
+        "The registration can't be undone.",
+        "The routine arguments aren't in the BMW data we have; the routines go out without any."
+      ]
+    },
+    {
+      "id": "checks",
+      "type": "checks",
+      "title": "Check conditions",
+      "checks": [
+        {
+          "label": "Engine off",
+          "data": "engine_speed.rpm",
+          "op": "==",
+          "fail_text": "The engine is running.",
+          "severity": "stop",
+          "value": 0
+        },
+        {
+          "label": "PAD mode",
+          "data": "vehicle_state.pwf_state",
+          "op": "==",
+          "fail_text": "The car isn't in PAD mode.",
+          "severity": "confirm",
+          "value": 7
+        }
+      ],
+      "confirm": [
+        "The additional battery is fitted."
+      ],
+      "action": "Register"
+    },
+    {
+      "id": "reset_adaptation",
+      "type": "routine",
+      "title": "Reset adaptation",
+      "module": "dme",
+      "request": "31 01 F3 01",
+      "positive_prefix": "71 01 F3 01",
+      "timeout_ms": 6000,
+      "nrc": {
+        "22": "Conditions not correct: engine running, PAD mode off, or no battery sensor communication.",
+        "31": "This engine controller doesn't support this routine. The car likely uses another style.",
+        "33": "Security access denied. Not expected; report this vehicle."
+      }
+    },
+    {
+      "id": "register",
+      "type": "routine",
+      "title": "Register",
+      "module": "dme",
+      "request": "31 01 F3 02",
+      "positive_prefix": "71 01 F3 02",
+      "timeout_ms": 6000,
+      "nrc": {
+        "22": "Conditions not correct: engine running, PAD mode off, or no battery sensor communication.",
+        "31": "This engine controller doesn't support this routine. The car likely uses another style.",
+        "33": "Security access denied. Not expected; report this vehicle."
+      }
+    },
+    {
+      "id": "done",
+      "type": "result",
+      "title": "Done",
+      "outcome": "done",
+      "text": "The engine controller accepted both routines. This style has no read-back, so check the car for battery messages."
+    },
+    {
+      "id": "cancelled",
+      "type": "result",
+      "title": "Cancelled",
+      "outcome": "cancelled",
+      "text": "Nothing was written to the car."
+    }
+  ]
+}

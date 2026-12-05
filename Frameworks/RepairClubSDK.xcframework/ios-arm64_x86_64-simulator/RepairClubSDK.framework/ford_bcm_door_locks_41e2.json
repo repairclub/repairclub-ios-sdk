@@ -1,0 +1,77 @@
+{
+  "schema_version": "0.1-draft",
+  "id": "ford.bcm.door_locks.41e2",
+  "name": "Door locks",
+  "category": "body",
+  "summary": "Lock all, unlock all or unlock the driver door.",
+  "source": "vehicle_param_workspace/routines/ford/2018_f150_35eb/outputs.csv",
+  "module": {
+    "index": 27,
+    "ecu_id": 66,
+    "name": "Body Control Module",
+    "technical_name": "BCM",
+    "request_id": "0x726",
+    "reply_id": "0x72e",
+    "reply_id_mask": "0x7ff",
+    "gateway_byte": 0,
+    "gateway_type": 0,
+    "options_bitmask": "0x0",
+    "accessory_byte": "0x0",
+    "gw_request_id": null,
+    "gw_reply_id": null,
+    "associated_bus": 0,
+    "timeout": 150,
+    "data": null
+  },
+  "bus": {
+    "index": 0,
+    "bus_id": 5,
+    "type": "CAN",
+    "bitrate": "500000",
+    "addr_width": 11,
+    "high_pin": 6,
+    "low_pin": 14,
+    "obd_type": "functional",
+    "obd_type_ext": "COMM_ACTIVE11BIT",
+    "keywords": null,
+    "request_minimum_delay": 200,
+    "request_attemps": 1,
+    "bus_settings": 0,
+    "status": "active"
+  },
+  "preconditions": [
+    "Ignition on, engine off.",
+    "Park, parking brake set.",
+    "Doors closed, key fob in the cab."
+  ],
+  "warnings": [],
+  "session": {
+    "request": "10 03",
+    "positive_prefix": "50 03",
+    "keepalive": {
+        "request": "3E 80",
+        "interval_ms": 2000,
+        "expects_reply": false },
+    "exit": {
+        "request": "10 01",
+        "positive_prefix": "50 01" }
+  },
+  "control": {
+    "request": "2F 41 E2 03 {value}",
+    "positive_prefix": "6F 41 E2",
+    "input": {
+      "type": "choice",
+      "options": [
+        { "value": "01", "label": "Lock all" },
+        { "value": "02", "label": "Unlock all" },
+        { "value": "03", "label": "Unlock driver" }
+      ]
+    },
+    "hold": { "mode": "pulse", "ms": 1000 },
+    "release": { "request": "2F 41 E2 00", "positive_prefix": "6F 41 E2" }
+  },
+  "nrc": {
+    "31": "The BCM rejected DID 41E2 or this state (request out of range). Record it: the request shape may be wrong.",
+    "33": "Security access required. Stop and record it; do not guess a key."
+  }
+}

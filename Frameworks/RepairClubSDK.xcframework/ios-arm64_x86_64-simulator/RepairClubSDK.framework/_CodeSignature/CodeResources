@@ -6,7 +6,7 @@
 	<dict>
 		<key>Headers/RepairClubSDK-Swift.h</key>
 		<data>
-		qhLKZT1pxwoh5crzhy4R0W1zWfo=
+		k38ngxbtoMot9zAlC6o1f5loMeo=
 		</data>
 		<key>Headers/RepairClubSDK.h</key>
 		<data>
@@ -14,59 +14,139 @@
 		</data>
 		<key>Info.plist</key>
 		<data>
-		9v3pAvK42W3FFJCKJyJoyho3Sxk=
+		XNH966r1drwu6rPWv9IGu61IswE=
 		</data>
 		<key>Modules/RepairClubSDK.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo</key>
 		<data>
-		E2ifrhgfC3Ad1JXHOUTTtyhMPxM=
+		/TECJiAItUltlEsMkfUuKGOyi4k=
 		</data>
 		<key>Modules/RepairClubSDK.swiftmodule/Project/x86_64-apple-ios-simulator.swiftsourceinfo</key>
 		<data>
-		hFCC+pzN0EACO+Jwu62x0gf4cx4=
+		23QqMfQGSEgSnK8NxmIX2Nx9h/c=
 		</data>
 		<key>Modules/RepairClubSDK.swiftmodule/arm64-apple-ios-simulator.abi.json</key>
 		<data>
-		s96S/y60EzGz0V8mBk5vXJ5SmWg=
+		sBQk7QZ1vl1BA9ol/h8T1wr54Iw=
 		</data>
 		<key>Modules/RepairClubSDK.swiftmodule/arm64-apple-ios-simulator.private.swiftinterface</key>
 		<data>
-		V1VsDLeJ3lmdTaQsSKh1EkJHp7s=
+		PAIZvPBdLSzfh/C6cACFEOBN+Sg=
 		</data>
 		<key>Modules/RepairClubSDK.swiftmodule/arm64-apple-ios-simulator.swiftdoc</key>
 		<data>
-		v02ToQskpHS8m+SbkQX79XzDUCw=
+		waa9VuYd6elBE0+q5jApre3VoVs=
 		</data>
 		<key>Modules/RepairClubSDK.swiftmodule/arm64-apple-ios-simulator.swiftinterface</key>
 		<data>
-		CFLAeOHNUtTjUqwGAW91jVnPubo=
+		RChW2DF3nxhRGSc/bIxr3gX/4Xo=
 		</data>
 		<key>Modules/RepairClubSDK.swiftmodule/arm64-apple-ios-simulator.swiftmodule</key>
 		<data>
-		Qt13+XMjNYp684/2jefdkSdSXBk=
+		67W9Z+uV308b2w3dNLUMJfwMXis=
 		</data>
 		<key>Modules/RepairClubSDK.swiftmodule/x86_64-apple-ios-simulator.abi.json</key>
 		<data>
-		s96S/y60EzGz0V8mBk5vXJ5SmWg=
+		sBQk7QZ1vl1BA9ol/h8T1wr54Iw=
 		</data>
 		<key>Modules/RepairClubSDK.swiftmodule/x86_64-apple-ios-simulator.private.swiftinterface</key>
 		<data>
-		P7A0TAJERrvx/zvGHd9CrxfrA2Q=
+		LFo7UAbTvGmXDVSa+7BiMretrMg=
 		</data>
 		<key>Modules/RepairClubSDK.swiftmodule/x86_64-apple-ios-simulator.swiftdoc</key>
 		<data>
-		S6lDXw7BzFMajG0ORdfIEPQbXe8=
+		W//0i/yL9LSsAGKVwhXt2sIRLf4=
 		</data>
 		<key>Modules/RepairClubSDK.swiftmodule/x86_64-apple-ios-simulator.swiftinterface</key>
 		<data>
-		6ova1/OYlZiOseC0fLKA3LQRgbc=
+		3hfhPTNfyw3BG10B6NkGTe0PWVU=
 		</data>
 		<key>Modules/RepairClubSDK.swiftmodule/x86_64-apple-ios-simulator.swiftmodule</key>
 		<data>
-		OuP5FrFpJ9rqlg+uKMSrrZIdXtU=
+		zUWgQvykU8FBkegrd9yFqhMWtP0=
 		</data>
 		<key>Modules/module.modulemap</key>
 		<data>
 		dfPBefcovX5exRoanEbZyAdrt4A=
+		</data>
+		<key>audi_gateway_battery_adaptation_2a31.json</key>
+		<data>
+		+ABVUtXg4UBoOucSYIFDmAxRcM4=
+		</data>
+		<key>bmw_bdc_battery_registration_f300.json</key>
+		<data>
+		gHBExobyd5tiW46KEy9fNzVJ+mM=
+		</data>
+		<key>bmw_dme_additional_battery_f301_f302.json</key>
+		<data>
+		T4QwfDwuM08mMG4UuPMj6NyEIxM=
+		</data>
+		<key>bmw_dme_battery_registration_dual_storage_f329.json</key>
+		<data>
+		2/3E4jpjZXuA+aixNCWMYkoPmBE=
+		</data>
+		<key>bmw_dme_battery_registration_f030.json</key>
+		<data>
+		zFk4Zk6f/dC7DLjPhRVkrfFQw7U=
+		</data>
+		<key>bmw_dme_battery_registration_f300.json</key>
+		<data>
+		wIDZIyFk1mQYmffSKoXPjgwZ8yg=
+		</data>
+		<key>bmw_dme_battery_registration_kwp3130.json</key>
+		<data>
+		HMI+0b/NcThP9Owvcb8MPaNpZaU=
+		</data>
+		<key>bmw_dme_battery_registration_kwp_m.json</key>
+		<data>
+		d4fXY3156tvrrmeSYRIAMxq4q/g=
+		</data>
+		<key>bmw_dme_battery_registration_lithium_f300.json</key>
+		<data>
+		nxnFh6i6xV7ivmfP01udYBNoR3k=
+		</data>
+		<key>bmw_pm_battery_registration_3b02.json</key>
+		<data>
+		RXVwAyg85hS/WF/REuNTjaOATNA=
+		</data>
+		<key>ford_acm_fm_tune_61a1.json</key>
+		<data>
+		Vql6aWRjDI4M8o3E2XGSuMTXjJE=
+		</data>
+		<key>ford_bcm_door_locks_40dd.json</key>
+		<data>
+		+3W/AUrmFEq/heP22azOYpw1pbM=
+		</data>
+		<key>ford_bcm_door_locks_41e2.json</key>
+		<data>
+		kzr9D6e5SjXrKqNDfOKfCtcagbA=
+		</data>
+		<key>ford_bcm_stop_lamp_left_41ee.json</key>
+		<data>
+		SWHUXvwPrMg6xiL92BATIiTT9PA=
+		</data>
+		<key>gm_bcm_courtesy_lamps_cpid08.json</key>
+		<data>
+		L06s05GtSYNOmlY/gzLLhi/WsYY=
+		</data>
+		<key>gm_bcm_door_locks_cpid01.json</key>
+		<data>
+		UdTxKFkRPtRrMGtO895Yi59BuRM=
+		</data>
+		<key>gm_dsmm_adjustable_pedals_cpid01.json</key>
+		<data>
+		HabacHiHNjlNzJptpqdPt0S2rmw=
+		</data>
+		<key>gm_dsmm_steering_column_cpid27.json</key>
+		<data>
+		/72wctF1ke50m/oos3LvlyNQbcw=
+		</data>
+		<key>routines_index.json</key>
+		<data>
+		TKrCkb8PYXEGeSGWmBktsuza9PA=
+		</data>
+		<key>vw_gateway_battery_adaptation_2a31.json</key>
+		<data>
+		FNay0dnKzWoa+tf91JovDNXm/gs=
 		</data>
 	</dict>
 	<key>files2</key>
@@ -75,7 +155,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			oalsuNfoQPhGFQCFqImnNpK0dQf4zv2GStMD+CK3hq8=
+			Rk58ANLkWsQLc2uZxsvJnS90FoxNRj+wxmOyod1mBBI=
 			</data>
 		</dict>
 		<key>Headers/RepairClubSDK.h</key>
@@ -89,84 +169,84 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			AZorpd/a9AAtUm89EqtGanSBueGgaLtI4nltVoYFL+k=
+			rbXvnoTEcLauWzMsVUBC6uKlLyswPUxgBfn9F+j1MWw=
 			</data>
 		</dict>
 		<key>Modules/RepairClubSDK.swiftmodule/Project/x86_64-apple-ios-simulator.swiftsourceinfo</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			isiGfSH3K26JGe8r/nhpP2TCjM8JWI5e0W2Y7LE9FLw=
+			KXg+iN4JQ6w2LhJEOrF/6ToeChbLDKAWZalG6Imoux4=
 			</data>
 		</dict>
 		<key>Modules/RepairClubSDK.swiftmodule/arm64-apple-ios-simulator.abi.json</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			SB1FLo0n05PfpOjw/5ifuwunmhN9KQTaYwq5Ce22p9U=
+			j4G7gh3T9BALN9j+XU6C4TemM35YPR72i7Suv6HZmzw=
 			</data>
 		</dict>
 		<key>Modules/RepairClubSDK.swiftmodule/arm64-apple-ios-simulator.private.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			Xk7J5PF4FQz15fhmsNAC+eduDlaZ9QHu2f6LIIN5Jfc=
+			d98q9XMIpJVNKiBNCFaosV3lOy2s5q6jhJeZ5BBStB0=
 			</data>
 		</dict>
 		<key>Modules/RepairClubSDK.swiftmodule/arm64-apple-ios-simulator.swiftdoc</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			Siada18ogQyOz+xwcx0gcpfErr/XP9I78Wiq7zKpq/w=
+			bHaC8AYJtFEaTgzSKbTY7HTTdODbEXcwnLS8qPp8DuM=
 			</data>
 		</dict>
 		<key>Modules/RepairClubSDK.swiftmodule/arm64-apple-ios-simulator.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			7fIGJSWy2NGQtEpmdVCjp4qPdLDF6w4Fngv7YX0QVj0=
+			l9vJmwpg8eg08ipiKvnhqE/ZAmUJfEhxM8k8muu/wQw=
 			</data>
 		</dict>
 		<key>Modules/RepairClubSDK.swiftmodule/arm64-apple-ios-simulator.swiftmodule</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			gEQ/vKVgeM7YYeZEGRssmYiK+iJrg7yediQ62nLpsyc=
+			mnRfS8ZUkUPOyqbRf33H80OQJknHRxcAA1ROzLXtaVs=
 			</data>
 		</dict>
 		<key>Modules/RepairClubSDK.swiftmodule/x86_64-apple-ios-simulator.abi.json</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			SB1FLo0n05PfpOjw/5ifuwunmhN9KQTaYwq5Ce22p9U=
+			j4G7gh3T9BALN9j+XU6C4TemM35YPR72i7Suv6HZmzw=
 			</data>
 		</dict>
 		<key>Modules/RepairClubSDK.swiftmodule/x86_64-apple-ios-simulator.private.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			XlR1a2PlYK4t5uogW5H4I+ETa+HuJalfb2BSfj8JfaM=
+			X5p+AXAO3h++0SFPpqRznIArFcT5YZktJNs5+oo8L/k=
 			</data>
 		</dict>
 		<key>Modules/RepairClubSDK.swiftmodule/x86_64-apple-ios-simulator.swiftdoc</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			x1Gito8y6BAw9IJmQ/lV82NymmvycBjZF64dFUPyv04=
+			QgqyzmeWwUBe13zRgd/fhIXhaaXUSxIQDV47AycqmwU=
 			</data>
 		</dict>
 		<key>Modules/RepairClubSDK.swiftmodule/x86_64-apple-ios-simulator.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			u2CrNyqvuCedwHt/Lu2I8tJg1bL9hiBzowFmfUt+KV8=
+			J09h3IurK5DP3uPMjT4xQACQ/sZr4JN9tmyH8UbEUto=
 			</data>
 		</dict>
 		<key>Modules/RepairClubSDK.swiftmodule/x86_64-apple-ios-simulator.swiftmodule</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			P33BBFd0QVBJa/ukgHGZWSHGOC3VfdUwCM2hFQKBKtU=
+			uPwCUOFJMJR1OHk1iTvaFIpHRWR3oucDpxBA+4qIK5U=
 			</data>
 		</dict>
 		<key>Modules/module.modulemap</key>
@@ -174,6 +254,146 @@
 			<key>hash2</key>
 			<data>
 			07Xs1DtkHQxEis8IcxUgsBRzAFAWKOU38inDNFtE/KQ=
+			</data>
+		</dict>
+		<key>audi_gateway_battery_adaptation_2a31.json</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			EjIMkcOR3xrJSyDMkSPVGSRdTwf2pjzbH3e5oDx9MzU=
+			</data>
+		</dict>
+		<key>bmw_bdc_battery_registration_f300.json</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			RHOoXFQ9huHS+Pnoyo0E/3oTF21Ise2Y7JqYxOekXOM=
+			</data>
+		</dict>
+		<key>bmw_dme_additional_battery_f301_f302.json</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			JOWlCGl3BBG4CAFhhaAxUxHNaCwE4+s/QRYYJyXBjuk=
+			</data>
+		</dict>
+		<key>bmw_dme_battery_registration_dual_storage_f329.json</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			eNZeYh20HeDA07isWG24d7d9BRGOCEytOt4kJEUTt3I=
+			</data>
+		</dict>
+		<key>bmw_dme_battery_registration_f030.json</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			9MSTGN1ij+TRG0NNZbLMAbg/TMXL8eWC4w11J5tOOgk=
+			</data>
+		</dict>
+		<key>bmw_dme_battery_registration_f300.json</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			CzvwzY/CO1NamtKVXK74FYni9dQgMDpD4cjdY/j+yxw=
+			</data>
+		</dict>
+		<key>bmw_dme_battery_registration_kwp3130.json</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			u40vKx8TJGE8Tot92Sd7uFMjLRKO7B2iMaZ9raXwBNo=
+			</data>
+		</dict>
+		<key>bmw_dme_battery_registration_kwp_m.json</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			R/ovbsk8z90JIJ/p3Glf18SKnYuXMXgn8ROCfYtoFNQ=
+			</data>
+		</dict>
+		<key>bmw_dme_battery_registration_lithium_f300.json</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			cqZuetcl8NN07BHbz623oRB7tdT4ut2V2/VEue7Bhv0=
+			</data>
+		</dict>
+		<key>bmw_pm_battery_registration_3b02.json</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			bQkQahvpz5PKX4qfwiIEk0ljS7dXjuwn3Yz0wU3DSg4=
+			</data>
+		</dict>
+		<key>ford_acm_fm_tune_61a1.json</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			6/Hztr5xJvrz3ca4PyUXmlubLabo2oQo7tOrg0Qke/c=
+			</data>
+		</dict>
+		<key>ford_bcm_door_locks_40dd.json</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			/TaKMpcQiFl9HpiLjDDo3fz3/qpHryYYJMl6XruSX40=
+			</data>
+		</dict>
+		<key>ford_bcm_door_locks_41e2.json</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			+DzHgu7GjR2g5anEyK+1tzyQE7wJKVOELaromSHZ8BM=
+			</data>
+		</dict>
+		<key>ford_bcm_stop_lamp_left_41ee.json</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			HjeMJWNQzVJtGgIFhZrkaO0JV/IqBGNdMv4blg2WoVY=
+			</data>
+		</dict>
+		<key>gm_bcm_courtesy_lamps_cpid08.json</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			kzrAWqYIHFogUt+itvj6P5GtujCvoxaHZKLeoYa7suA=
+			</data>
+		</dict>
+		<key>gm_bcm_door_locks_cpid01.json</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			Hb1r2irxur1S8zpcrcRw1O/DqbeC97vNGsaHAWf9Gos=
+			</data>
+		</dict>
+		<key>gm_dsmm_adjustable_pedals_cpid01.json</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			KZIAprx5auUPk5Y5S/tKCZbNOcjJrgsBN/vosWq4h68=
+			</data>
+		</dict>
+		<key>gm_dsmm_steering_column_cpid27.json</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			tTqrV/TK4xmiYTLXgofH7QYSRo98nRH7+sPqrwz7tDE=
+			</data>
+		</dict>
+		<key>routines_index.json</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			+rdX620Bu9HK6LGhGJinOIRY+UNpAgzV4HiohRTuvIU=
+			</data>
+		</dict>
+		<key>vw_gateway_battery_adaptation_2a31.json</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			kYLimQ1Zq0Ri7HPn/IcwWY6G24TaBkIkPMt0K+1o9Do=
 			</data>
 		</dict>
 	</dict>

@@ -1,0 +1,3135 @@
+{
+  "schema_version": "0.3-draft",
+  "note": "Test routines. applies_to comes from the Ford and GM reference catalogs and the battery procedure plans; a model of * matches every model, exclude_models takes models out; tested holds per-vehicle results.",
+  "routines": [
+    {
+      "id": "ford.bcm.door_locks.41e2",
+      "name": "Door locks",
+      "module": "BCM",
+      "category": "body",
+      "summary": "Lock all, unlock all or unlock the driver door (BCM DID 41E2).",
+      "file": "ford_bcm_door_locks_41e2",
+      "applies_to": [
+        {
+          "make": "Ford",
+          "models": [
+            "EcoSport"
+          ],
+          "years": {
+            "from": 2018,
+            "to": 2018
+          }
+        },
+        {
+          "make": "Ford",
+          "models": [
+            "Edge"
+          ],
+          "years": {
+            "from": 2015,
+            "to": 2018
+          }
+        },
+        {
+          "make": "Ford",
+          "models": [
+            "Expedition",
+            "Expedition MAX"
+          ],
+          "years": {
+            "from": 2018,
+            "to": 2018
+          }
+        },
+        {
+          "make": "Ford",
+          "models": [
+            "Expedition",
+            "Expedition MAX"
+          ],
+          "years": {
+            "from": 2022,
+            "to": 2022
+          }
+        },
+        {
+          "make": "Ford",
+          "models": [
+            "F-150"
+          ],
+          "years": {
+            "from": 2015,
+            "to": 2018
+          }
+        },
+        {
+          "make": "Ford",
+          "models": [
+            "F-250*",
+            "F-350*",
+            "F-450*",
+            "F-550*",
+            "Super Duty*"
+          ],
+          "years": {
+            "from": 2018,
+            "to": 2024
+          }
+        },
+        {
+          "make": "Ford",
+          "models": [
+            "GT",
+            "Ford GT"
+          ],
+          "years": {
+            "from": 2017,
+            "to": 2018
+          }
+        },
+        {
+          "make": "Ford",
+          "models": [
+            "Fusion"
+          ],
+          "years": {
+            "from": 2013,
+            "to": 2018
+          }
+        },
+        {
+          "make": "Ford",
+          "models": [
+            "Mustang"
+          ],
+          "years": {
+            "from": 2015,
+            "to": 2018
+          }
+        },
+        {
+          "make": "Lincoln",
+          "models": [
+            "Continental"
+          ],
+          "years": {
+            "from": 2017,
+            "to": 2018
+          }
+        },
+        {
+          "make": "Lincoln",
+          "models": [
+            "MKC"
+          ],
+          "years": {
+            "from": 2015,
+            "to": 2018
+          }
+        },
+        {
+          "make": "Lincoln",
+          "models": [
+            "MKX",
+            "Nautilus"
+          ],
+          "years": {
+            "from": 2016,
+            "to": 2018
+          }
+        },
+        {
+          "make": "Lincoln",
+          "models": [
+            "MKZ"
+          ],
+          "years": {
+            "from": 2013,
+            "to": 2018
+          }
+        },
+        {
+          "make": "Lincoln",
+          "models": [
+            "Navigator",
+            "Navigator L"
+          ],
+          "years": {
+            "from": 2018,
+            "to": 2018
+          }
+        }
+      ],
+      "tested": [
+        {
+          "vin": "1FTEW1EG8JFE65124",
+          "year": 2018,
+          "make": "Ford",
+          "model": "F-150",
+          "status": "confirmed",
+          "date": "2026-11-13"
+        }
+      ]
+    },
+    {
+      "id": "ford.bcm.door_locks.40dd",
+      "name": "Door locks",
+      "module": "BCM",
+      "category": "body",
+      "summary": "Lock all, unlock all or unlock the driver door (BCM DID 40DD, older BCMs).",
+      "file": "ford_bcm_door_locks_40dd",
+      "applies_to": [
+        {
+          "make": "Ford",
+          "models": [
+            "Edge"
+          ],
+          "years": {
+            "from": 2011,
+            "to": 2014
+          }
+        },
+        {
+          "make": "Ford",
+          "models": [
+            "Expedition",
+            "Expedition MAX"
+          ],
+          "years": {
+            "from": 2015,
+            "to": 2017
+          }
+        },
+        {
+          "make": "Ford",
+          "models": [
+            "Expedition EL",
+            "Expedition MAX"
+          ],
+          "years": {
+            "from": 2015,
+            "to": 2015
+          }
+        },
+        {
+          "make": "Ford",
+          "models": [
+            "Explorer"
+          ],
+          "years": {
+            "from": 2011,
+            "to": 2019
+          }
+        },
+        {
+          "make": "Ford",
+          "models": [
+            "F-150"
+          ],
+          "years": {
+            "from": 2011,
+            "to": 2014
+          }
+        },
+        {
+          "make": "Ford",
+          "models": [
+            "F-650*",
+            "F-750*"
+          ],
+          "years": {
+            "from": 2016,
+            "to": 2019
+          }
+        },
+        {
+          "make": "Ford",
+          "models": [
+            "F-650*",
+            "F-750*"
+          ],
+          "years": {
+            "from": 2021,
+            "to": 2025
+          }
+        },
+        {
+          "make": "Ford",
+          "models": [
+            "F-250*",
+            "F-350*",
+            "F-450*",
+            "F-550*",
+            "Super Duty*"
+          ],
+          "years": {
+            "from": 2011,
+            "to": 2016
+          }
+        },
+        {
+          "make": "Ford",
+          "models": [
+            "Flex"
+          ],
+          "years": {
+            "from": 2013,
+            "to": 2019
+          }
+        },
+        {
+          "make": "Ford",
+          "models": [
+            "Taurus"
+          ],
+          "years": {
+            "from": 2013,
+            "to": 2015
+          }
+        },
+        {
+          "make": "Ford",
+          "models": [
+            "Taurus"
+          ],
+          "years": {
+            "from": 2017,
+            "to": 2019
+          }
+        },
+        {
+          "make": "Lincoln",
+          "models": [
+            "MKS"
+          ],
+          "years": {
+            "from": 2013,
+            "to": 2016
+          }
+        },
+        {
+          "make": "Lincoln",
+          "models": [
+            "MKT"
+          ],
+          "years": {
+            "from": 2013,
+            "to": 2019
+          }
+        },
+        {
+          "make": "Lincoln",
+          "models": [
+            "MKX",
+            "Nautilus"
+          ],
+          "years": {
+            "from": 2011,
+            "to": 2015
+          }
+        },
+        {
+          "make": "Lincoln",
+          "models": [
+            "Navigator",
+            "Navigator L"
+          ],
+          "years": {
+            "from": 2015,
+            "to": 2017
+          }
+        },
+        {
+          "make": "Lincoln",
+          "models": [
+            "Navigator L"
+          ],
+          "years": {
+            "from": 2015,
+            "to": 2015
+          }
+        }
+      ],
+      "tested": []
+    },
+    {
+      "id": "ford.bcm.stop_lamp_left.41ee",
+      "name": "Left stop lamp",
+      "module": "BCM",
+      "category": "lighting",
+      "summary": "Turn the left stop lamp on and off.",
+      "file": "ford_bcm_stop_lamp_left_41ee",
+      "applies_to": [
+        {
+          "make": "Ford",
+          "models": [
+            "Bronco"
+          ],
+          "years": {
+            "from": 2021,
+            "to": 2024
+          }
+        },
+        {
+          "make": "Ford",
+          "models": [
+            "E-350*",
+            "E-450*",
+            "E-Series*"
+          ],
+          "years": {
+            "from": 2021,
+            "to": 2024
+          }
+        },
+        {
+          "make": "Ford",
+          "models": [
+            "Edge"
+          ],
+          "years": {
+            "from": 2015,
+            "to": 2018
+          }
+        },
+        {
+          "make": "Ford",
+          "models": [
+            "Edge"
+          ],
+          "years": {
+            "from": 2023,
+            "to": 2023
+          }
+        },
+        {
+          "make": "Ford",
+          "models": [
+            "Escape"
+          ],
+          "years": {
+            "from": 2020,
+            "to": 2024
+          }
+        },
+        {
+          "make": "Ford",
+          "models": [
+            "Expedition",
+            "Expedition MAX"
+          ],
+          "years": {
+            "from": 2018,
+            "to": 2024
+          }
+        },
+        {
+          "make": "Ford",
+          "models": [
+            "Explorer"
+          ],
+          "years": {
+            "from": 2020,
+            "to": 2025
+          }
+        },
+        {
+          "make": "Ford",
+          "models": [
+            "F-150"
+          ],
+          "years": {
+            "from": 2015,
+            "to": 2024
+          }
+        },
+        {
+          "make": "Ford",
+          "models": [
+            "F-250*",
+            "F-350*",
+            "F-450*",
+            "F-550*",
+            "Super Duty*"
+          ],
+          "years": {
+            "from": 2017,
+            "to": 2024
+          }
+        },
+        {
+          "make": "Ford",
+          "models": [
+            "Focus"
+          ],
+          "years": {
+            "from": 2019,
+            "to": 2019
+          }
+        },
+        {
+          "make": "Ford",
+          "models": [
+            "Focus"
+          ],
+          "years": {
+            "from": 2022,
+            "to": 2023
+          }
+        },
+        {
+          "make": "Ford",
+          "models": [
+            "Fusion"
+          ],
+          "years": {
+            "from": 2013,
+            "to": 2020
+          }
+        },
+        {
+          "make": "Ford",
+          "models": [
+            "Mustang Mach-E"
+          ],
+          "years": {
+            "from": 2021,
+            "to": 2024
+          }
+        },
+        {
+          "make": "Ford",
+          "models": [
+            "Maverick"
+          ],
+          "years": {
+            "from": 2022,
+            "to": 2024
+          }
+        },
+        {
+          "make": "Ford",
+          "models": [
+            "Mustang"
+          ],
+          "years": {
+            "from": 2018,
+            "to": 2024
+          }
+        },
+        {
+          "make": "Ford",
+          "models": [
+            "Ranger"
+          ],
+          "years": {
+            "from": 2021,
+            "to": 2024
+          }
+        },
+        {
+          "make": "Ford",
+          "models": [
+            "Taurus"
+          ],
+          "years": {
+            "from": 2016,
+            "to": 2016
+          }
+        },
+        {
+          "make": "Ford",
+          "models": [
+            "Taurus"
+          ],
+          "years": {
+            "from": 2019,
+            "to": 2019
+          }
+        },
+        {
+          "make": "Ford",
+          "models": [
+            "Transit",
+            "Transit 150*",
+            "Transit 250*",
+            "Transit 350*"
+          ],
+          "years": {
+            "from": 2020,
+            "to": 2024
+          }
+        },
+        {
+          "make": "Ford",
+          "models": [
+            "Transit Connect"
+          ],
+          "years": {
+            "from": 2019,
+            "to": 2022
+          }
+        },
+        {
+          "make": "Lincoln",
+          "models": [
+            "Aviator"
+          ],
+          "years": {
+            "from": 2020,
+            "to": 2024
+          }
+        },
+        {
+          "make": "Lincoln",
+          "models": [
+            "Continental"
+          ],
+          "years": {
+            "from": 2017,
+            "to": 2020
+          }
+        },
+        {
+          "make": "Lincoln",
+          "models": [
+            "Corsair"
+          ],
+          "years": {
+            "from": 2020,
+            "to": 2024
+          }
+        },
+        {
+          "make": "Lincoln",
+          "models": [
+            "MKC"
+          ],
+          "years": {
+            "from": 2015,
+            "to": 2019
+          }
+        },
+        {
+          "make": "Lincoln",
+          "models": [
+            "MKX",
+            "Nautilus"
+          ],
+          "years": {
+            "from": 2016,
+            "to": 2023
+          }
+        },
+        {
+          "make": "Lincoln",
+          "models": [
+            "MKZ"
+          ],
+          "years": {
+            "from": 2013,
+            "to": 2020
+          }
+        },
+        {
+          "make": "Lincoln",
+          "models": [
+            "Nautilus"
+          ],
+          "years": {
+            "from": 2024,
+            "to": 2024
+          }
+        },
+        {
+          "make": "Lincoln",
+          "models": [
+            "Navigator",
+            "Navigator L"
+          ],
+          "years": {
+            "from": 2018,
+            "to": 2024
+          }
+        }
+      ],
+      "tested": []
+    },
+    {
+      "id": "ford.acm.fm_tune.61a1",
+      "name": "FM tune",
+      "module": "ACM",
+      "category": "audio",
+      "summary": "Tune the radio to an FM frequency.",
+      "file": "ford_acm_fm_tune_61a1",
+      "applies_to": [
+        {
+          "make": "Ford",
+          "models": [
+            "C-Max*"
+          ],
+          "years": {
+            "from": 2013,
+            "to": 2018
+          }
+        },
+        {
+          "make": "Ford",
+          "models": [
+            "E-350*",
+            "E-450*",
+            "E-Series*"
+          ],
+          "years": {
+            "from": 2013,
+            "to": 2019
+          }
+        },
+        {
+          "make": "Ford",
+          "models": [
+            "E-350*",
+            "E-450*",
+            "E-Series*"
+          ],
+          "years": {
+            "from": 2021,
+            "to": 2024
+          }
+        },
+        {
+          "make": "Ford",
+          "models": [
+            "EcoSport"
+          ],
+          "years": {
+            "from": 2012,
+            "to": 2013
+          }
+        },
+        {
+          "make": "Ford",
+          "models": [
+            "EcoSport"
+          ],
+          "years": {
+            "from": 2018,
+            "to": 2018
+          }
+        },
+        {
+          "make": "Ford",
+          "models": [
+            "Edge"
+          ],
+          "years": {
+            "from": 2013,
+            "to": 2024
+          }
+        },
+        {
+          "make": "Ford",
+          "models": [
+            "Escape"
+          ],
+          "years": {
+            "from": 2013,
+            "to": 2024
+          }
+        },
+        {
+          "make": "Ford",
+          "models": [
+            "Expedition",
+            "Expedition MAX"
+          ],
+          "years": {
+            "from": 2018,
+            "to": 2024
+          }
+        },
+        {
+          "make": "Ford",
+          "models": [
+            "Explorer"
+          ],
+          "years": {
+            "from": 2013,
+            "to": 2025
+          }
+        },
+        {
+          "make": "Ford",
+          "models": [
+            "F-150"
+          ],
+          "years": {
+            "from": 2013,
+            "to": 2014
+          }
+        },
+        {
+          "make": "Ford",
+          "models": [
+            "F-150"
+          ],
+          "years": {
+            "from": 2016,
+            "to": 2020
+          }
+        },
+        {
+          "make": "Ford",
+          "models": [
+            "F-650*",
+            "F-750*"
+          ],
+          "years": {
+            "from": 2016,
+            "to": 2019
+          }
+        },
+        {
+          "make": "Ford",
+          "models": [
+            "F-650*",
+            "F-750*"
+          ],
+          "years": {
+            "from": 2021,
+            "to": 2025
+          }
+        },
+        {
+          "make": "Ford",
+          "models": [
+            "F-250*",
+            "F-350*",
+            "F-450*",
+            "F-550*",
+            "Super Duty*"
+          ],
+          "years": {
+            "from": 2013,
+            "to": 2016
+          }
+        },
+        {
+          "make": "Ford",
+          "models": [
+            "Fiesta"
+          ],
+          "years": {
+            "from": 2013,
+            "to": 2019
+          }
+        },
+        {
+          "make": "Ford",
+          "models": [
+            "Focus"
+          ],
+          "years": {
+            "from": 2012,
+            "to": 2019
+          }
+        },
+        {
+          "make": "Ford",
+          "models": [
+            "Focus"
+          ],
+          "years": {
+            "from": 2022,
+            "to": 2023
+          }
+        },
+        {
+          "make": "Ford",
+          "models": [
+            "GT",
+            "Ford GT"
+          ],
+          "years": {
+            "from": 2017,
+            "to": 2022
+          }
+        },
+        {
+          "make": "Ford",
+          "models": [
+            "Fusion"
+          ],
+          "years": {
+            "from": 2013,
+            "to": 2020
+          }
+        },
+        {
+          "make": "Ford",
+          "models": [
+            "Mustang Mach-E"
+          ],
+          "years": {
+            "from": 2021,
+            "to": 2024
+          }
+        },
+        {
+          "make": "Ford",
+          "models": [
+            "Mustang"
+          ],
+          "years": {
+            "from": 2014,
+            "to": 2019
+          }
+        },
+        {
+          "make": "Ford",
+          "models": [
+            "Taurus"
+          ],
+          "years": {
+            "from": 2016,
+            "to": 2016
+          }
+        },
+        {
+          "make": "Ford",
+          "models": [
+            "Taurus"
+          ],
+          "years": {
+            "from": 2019,
+            "to": 2019
+          }
+        },
+        {
+          "make": "Ford",
+          "models": [
+            "Transit",
+            "Transit 150*",
+            "Transit 250*",
+            "Transit 350*"
+          ],
+          "years": {
+            "from": 2015,
+            "to": 2015
+          }
+        },
+        {
+          "make": "Ford",
+          "models": [
+            "Transit",
+            "Transit 150*",
+            "Transit 250*",
+            "Transit 350*"
+          ],
+          "years": {
+            "from": 2017,
+            "to": 2024
+          }
+        },
+        {
+          "make": "Ford",
+          "models": [
+            "Transit Connect"
+          ],
+          "years": {
+            "from": 2014,
+            "to": 2022
+          }
+        },
+        {
+          "make": "Lincoln",
+          "models": [
+            "Aviator"
+          ],
+          "years": {
+            "from": 2020,
+            "to": 2024
+          }
+        },
+        {
+          "make": "Lincoln",
+          "models": [
+            "Continental"
+          ],
+          "years": {
+            "from": 2017,
+            "to": 2020
+          }
+        },
+        {
+          "make": "Lincoln",
+          "models": [
+            "Corsair"
+          ],
+          "years": {
+            "from": 2020,
+            "to": 2024
+          }
+        },
+        {
+          "make": "Lincoln",
+          "models": [
+            "MKC"
+          ],
+          "years": {
+            "from": 2015,
+            "to": 2019
+          }
+        },
+        {
+          "make": "Lincoln",
+          "models": [
+            "MKX",
+            "Nautilus"
+          ],
+          "years": {
+            "from": 2013,
+            "to": 2023
+          }
+        },
+        {
+          "make": "Lincoln",
+          "models": [
+            "MKZ"
+          ],
+          "years": {
+            "from": 2013,
+            "to": 2020
+          }
+        },
+        {
+          "make": "Lincoln",
+          "models": [
+            "Nautilus"
+          ],
+          "years": {
+            "from": 2024,
+            "to": 2024
+          }
+        },
+        {
+          "make": "Lincoln",
+          "models": [
+            "Navigator",
+            "Navigator L"
+          ],
+          "years": {
+            "from": 2017,
+            "to": 2024
+          }
+        }
+      ],
+      "tested": [
+        {
+          "vin": "1FTEW1EG8JFE65124",
+          "year": 2018,
+          "make": "Ford",
+          "model": "F-150",
+          "status": "confirmed",
+          "date": "2026-11-13"
+        }
+      ]
+    },
+    {
+      "id": "gm.bcm.door_locks.cpid01",
+      "name": "Door locks",
+      "module": "BCM",
+      "category": "body",
+      "summary": "Lock all, unlock the driver door or unlock the passenger doors.",
+      "file": "gm_bcm_door_locks_cpid01",
+      "applies_to": [
+        {
+          "make": "Buick",
+          "models": [
+            "Cascada"
+          ],
+          "years": {
+            "from": 2016,
+            "to": 2019
+          }
+        },
+        {
+          "make": "Buick",
+          "models": [
+            "Enclave"
+          ],
+          "years": {
+            "from": 2018,
+            "to": 2024
+          }
+        },
+        {
+          "make": "Buick",
+          "models": [
+            "Encore"
+          ],
+          "years": {
+            "from": 2013,
+            "to": 2024
+          }
+        },
+        {
+          "make": "Buick",
+          "models": [
+            "Encore GX"
+          ],
+          "years": {
+            "from": 2025,
+            "to": 2026
+          }
+        },
+        {
+          "make": "Buick",
+          "models": [
+            "Envision"
+          ],
+          "years": {
+            "from": 2016,
+            "to": 2020
+          }
+        },
+        {
+          "make": "Buick",
+          "models": [
+            "Envista"
+          ],
+          "years": {
+            "from": 2024,
+            "to": 2026
+          }
+        },
+        {
+          "make": "Buick",
+          "models": [
+            "LaCrosse"
+          ],
+          "years": {
+            "from": 2013,
+            "to": 2019
+          }
+        },
+        {
+          "make": "Buick",
+          "models": [
+            "Regal"
+          ],
+          "years": {
+            "from": 2013,
+            "to": 2020
+          }
+        },
+        {
+          "make": "Buick",
+          "models": [
+            "Verano"
+          ],
+          "years": {
+            "from": 2013,
+            "to": 2017
+          }
+        },
+        {
+          "make": "Cadillac",
+          "models": [
+            "ATS"
+          ],
+          "years": {
+            "from": 2013,
+            "to": 2019
+          }
+        },
+        {
+          "make": "Cadillac",
+          "models": [
+            "CT6"
+          ],
+          "years": {
+            "from": 2016,
+            "to": 2020
+          }
+        },
+        {
+          "make": "Cadillac",
+          "models": [
+            "CTS"
+          ],
+          "years": {
+            "from": 2016,
+            "to": 2019
+          }
+        },
+        {
+          "make": "Cadillac",
+          "models": [
+            "ELR"
+          ],
+          "years": {
+            "from": 2014,
+            "to": 2016
+          }
+        },
+        {
+          "make": "Cadillac",
+          "models": [
+            "Escalade"
+          ],
+          "years": {
+            "from": 2015,
+            "to": 2020
+          }
+        },
+        {
+          "make": "Cadillac",
+          "models": [
+            "Escalade ESV"
+          ],
+          "years": {
+            "from": 2015,
+            "to": 2020
+          }
+        },
+        {
+          "make": "Cadillac",
+          "models": [
+            "SRX"
+          ],
+          "years": {
+            "from": 2013,
+            "to": 2016
+          }
+        },
+        {
+          "make": "Cadillac",
+          "models": [
+            "XT4"
+          ],
+          "years": {
+            "from": 2019,
+            "to": 2023
+          }
+        },
+        {
+          "make": "Cadillac",
+          "models": [
+            "XT5"
+          ],
+          "years": {
+            "from": 2017,
+            "to": 2026
+          }
+        },
+        {
+          "make": "Cadillac",
+          "models": [
+            "XT6"
+          ],
+          "years": {
+            "from": 2020,
+            "to": 2025
+          }
+        },
+        {
+          "make": "Cadillac",
+          "models": [
+            "XTS"
+          ],
+          "years": {
+            "from": 2013,
+            "to": 2020
+          }
+        },
+        {
+          "make": "Chevrolet",
+          "models": [
+            "Blazer"
+          ],
+          "years": {
+            "from": 2019,
+            "to": 2023
+          }
+        },
+        {
+          "make": "Chevrolet",
+          "models": [
+            "Bolt",
+            "Bolt EV",
+            "Bolt EUV"
+          ],
+          "years": {
+            "from": 2017,
+            "to": 2024
+          }
+        },
+        {
+          "make": "Chevrolet",
+          "models": [
+            "Camaro"
+          ],
+          "years": {
+            "from": 2013,
+            "to": 2024
+          }
+        },
+        {
+          "make": "Chevrolet",
+          "models": [
+            "Colorado"
+          ],
+          "years": {
+            "from": 2012,
+            "to": 2022
+          }
+        },
+        {
+          "make": "Chevrolet",
+          "models": [
+            "Corvette"
+          ],
+          "years": {
+            "from": 2014,
+            "to": 2019
+          }
+        },
+        {
+          "make": "Chevrolet",
+          "models": [
+            "Cruze"
+          ],
+          "years": {
+            "from": 2013,
+            "to": 2023
+          }
+        },
+        {
+          "make": "Chevrolet",
+          "models": [
+            "Equinox"
+          ],
+          "years": {
+            "from": 2013,
+            "to": 2023
+          }
+        },
+        {
+          "make": "Chevrolet",
+          "models": [
+            "Impala"
+          ],
+          "years": {
+            "from": 2017,
+            "to": 2020
+          }
+        },
+        {
+          "make": "Chevrolet",
+          "models": [
+            "Malibu"
+          ],
+          "years": {
+            "from": 2013,
+            "to": 2025
+          }
+        },
+        {
+          "make": "Chevrolet",
+          "models": [
+            "SS"
+          ],
+          "years": {
+            "from": 2014,
+            "to": 2017
+          }
+        },
+        {
+          "make": "Chevrolet",
+          "models": [
+            "Silverado*"
+          ],
+          "years": {
+            "from": 2015,
+            "to": 2021
+          }
+        },
+        {
+          "make": "Chevrolet",
+          "models": [
+            "Sonic"
+          ],
+          "years": {
+            "from": 2012,
+            "to": 2020
+          }
+        },
+        {
+          "make": "Chevrolet",
+          "models": [
+            "Spark"
+          ],
+          "years": {
+            "from": 2013,
+            "to": 2013
+          }
+        },
+        {
+          "make": "Chevrolet",
+          "models": [
+            "Spark"
+          ],
+          "years": {
+            "from": 2016,
+            "to": 2023
+          }
+        },
+        {
+          "make": "Chevrolet",
+          "models": [
+            "Spark EV"
+          ],
+          "years": {
+            "from": 2014,
+            "to": 2016
+          }
+        },
+        {
+          "make": "Chevrolet",
+          "models": [
+            "Suburban"
+          ],
+          "years": {
+            "from": 2015,
+            "to": 2020
+          }
+        },
+        {
+          "make": "Chevrolet",
+          "models": [
+            "Tahoe"
+          ],
+          "years": {
+            "from": 2015,
+            "to": 2020
+          }
+        },
+        {
+          "make": "Chevrolet",
+          "models": [
+            "Trailblazer"
+          ],
+          "years": {
+            "from": 2013,
+            "to": 2014
+          }
+        },
+        {
+          "make": "Chevrolet",
+          "models": [
+            "Trailblazer"
+          ],
+          "years": {
+            "from": 2021,
+            "to": 2027
+          }
+        },
+        {
+          "make": "Chevrolet",
+          "models": [
+            "Traverse"
+          ],
+          "years": {
+            "from": 2018,
+            "to": 2023
+          }
+        },
+        {
+          "make": "Chevrolet",
+          "models": [
+            "Trax"
+          ],
+          "years": {
+            "from": 2013,
+            "to": 2022
+          }
+        },
+        {
+          "make": "Chevrolet",
+          "models": [
+            "Trax"
+          ],
+          "years": {
+            "from": 2024,
+            "to": 2026
+          }
+        },
+        {
+          "make": "Chevrolet",
+          "models": [
+            "Volt"
+          ],
+          "years": {
+            "from": 2011,
+            "to": 2019
+          }
+        },
+        {
+          "make": "GMC",
+          "models": [
+            "Acadia"
+          ],
+          "years": {
+            "from": 2018,
+            "to": 2023
+          }
+        },
+        {
+          "make": "GMC",
+          "models": [
+            "Canyon"
+          ],
+          "years": {
+            "from": 2015,
+            "to": 2022
+          }
+        },
+        {
+          "make": "GMC",
+          "models": [
+            "Sierra*"
+          ],
+          "years": {
+            "from": 2014,
+            "to": 2021
+          }
+        },
+        {
+          "make": "GMC",
+          "models": [
+            "Terrain"
+          ],
+          "years": {
+            "from": 2013,
+            "to": 2024
+          }
+        },
+        {
+          "make": "GMC",
+          "models": [
+            "Yukon"
+          ],
+          "years": {
+            "from": 2015,
+            "to": 2020
+          }
+        },
+        {
+          "make": "GMC",
+          "models": [
+            "Yukon XL"
+          ],
+          "years": {
+            "from": 2015,
+            "to": 2020
+          }
+        }
+      ],
+      "tested": [
+        {
+          "vin": "1GKKNXLS6LZ120437",
+          "year": 2020,
+          "make": "GMC",
+          "model": "Acadia",
+          "status": "rejected",
+          "date": "2026-11-13"
+        }
+      ]
+    },
+    {
+      "id": "gm.bcm.courtesy_lamps.cpid08",
+      "name": "Courtesy lamps",
+      "module": "BCM",
+      "category": "lighting",
+      "summary": "Interior lamps on or off until released.",
+      "file": "gm_bcm_courtesy_lamps_cpid08",
+      "applies_to": [
+        {
+          "make": "Buick",
+          "models": [
+            "Cascada"
+          ],
+          "years": {
+            "from": 2016,
+            "to": 2019
+          }
+        },
+        {
+          "make": "Buick",
+          "models": [
+            "Enclave"
+          ],
+          "years": {
+            "from": 2018,
+            "to": 2024
+          }
+        },
+        {
+          "make": "Buick",
+          "models": [
+            "Encore"
+          ],
+          "years": {
+            "from": 2013,
+            "to": 2024
+          }
+        },
+        {
+          "make": "Buick",
+          "models": [
+            "Encore GX"
+          ],
+          "years": {
+            "from": 2025,
+            "to": 2026
+          }
+        },
+        {
+          "make": "Buick",
+          "models": [
+            "Envision"
+          ],
+          "years": {
+            "from": 2016,
+            "to": 2020
+          }
+        },
+        {
+          "make": "Buick",
+          "models": [
+            "Envista"
+          ],
+          "years": {
+            "from": 2024,
+            "to": 2026
+          }
+        },
+        {
+          "make": "Buick",
+          "models": [
+            "LaCrosse"
+          ],
+          "years": {
+            "from": 2010,
+            "to": 2019
+          }
+        },
+        {
+          "make": "Buick",
+          "models": [
+            "Regal"
+          ],
+          "years": {
+            "from": 2011,
+            "to": 2020
+          }
+        },
+        {
+          "make": "Buick",
+          "models": [
+            "Verano"
+          ],
+          "years": {
+            "from": 2012,
+            "to": 2017
+          }
+        },
+        {
+          "make": "Cadillac",
+          "models": [
+            "ATS"
+          ],
+          "years": {
+            "from": 2013,
+            "to": 2019
+          }
+        },
+        {
+          "make": "Cadillac",
+          "models": [
+            "CT6"
+          ],
+          "years": {
+            "from": 2016,
+            "to": 2020
+          }
+        },
+        {
+          "make": "Cadillac",
+          "models": [
+            "CTS"
+          ],
+          "years": {
+            "from": 2016,
+            "to": 2019
+          }
+        },
+        {
+          "make": "Cadillac",
+          "models": [
+            "ELR"
+          ],
+          "years": {
+            "from": 2014,
+            "to": 2016
+          }
+        },
+        {
+          "make": "Cadillac",
+          "models": [
+            "Escalade"
+          ],
+          "years": {
+            "from": 2015,
+            "to": 2020
+          }
+        },
+        {
+          "make": "Cadillac",
+          "models": [
+            "Escalade ESV"
+          ],
+          "years": {
+            "from": 2015,
+            "to": 2020
+          }
+        },
+        {
+          "make": "Cadillac",
+          "models": [
+            "SRX"
+          ],
+          "years": {
+            "from": 2010,
+            "to": 2016
+          }
+        },
+        {
+          "make": "Cadillac",
+          "models": [
+            "XT4"
+          ],
+          "years": {
+            "from": 2019,
+            "to": 2023
+          }
+        },
+        {
+          "make": "Cadillac",
+          "models": [
+            "XT5"
+          ],
+          "years": {
+            "from": 2017,
+            "to": 2026
+          }
+        },
+        {
+          "make": "Cadillac",
+          "models": [
+            "XT6"
+          ],
+          "years": {
+            "from": 2020,
+            "to": 2025
+          }
+        },
+        {
+          "make": "Cadillac",
+          "models": [
+            "XTS"
+          ],
+          "years": {
+            "from": 2013,
+            "to": 2020
+          }
+        },
+        {
+          "make": "Chevrolet",
+          "models": [
+            "Blazer"
+          ],
+          "years": {
+            "from": 2019,
+            "to": 2023
+          }
+        },
+        {
+          "make": "Chevrolet",
+          "models": [
+            "Bolt",
+            "Bolt EV",
+            "Bolt EUV"
+          ],
+          "years": {
+            "from": 2017,
+            "to": 2024
+          }
+        },
+        {
+          "make": "Chevrolet",
+          "models": [
+            "Camaro"
+          ],
+          "years": {
+            "from": 2010,
+            "to": 2024
+          }
+        },
+        {
+          "make": "Chevrolet",
+          "models": [
+            "Colorado"
+          ],
+          "years": {
+            "from": 2012,
+            "to": 2022
+          }
+        },
+        {
+          "make": "Chevrolet",
+          "models": [
+            "Corvette"
+          ],
+          "years": {
+            "from": 2014,
+            "to": 2019
+          }
+        },
+        {
+          "make": "Chevrolet",
+          "models": [
+            "Cruze"
+          ],
+          "years": {
+            "from": 2010,
+            "to": 2023
+          }
+        },
+        {
+          "make": "Chevrolet",
+          "models": [
+            "Equinox"
+          ],
+          "years": {
+            "from": 2010,
+            "to": 2023
+          }
+        },
+        {
+          "make": "Chevrolet",
+          "models": [
+            "Impala"
+          ],
+          "years": {
+            "from": 2017,
+            "to": 2020
+          }
+        },
+        {
+          "make": "Chevrolet",
+          "models": [
+            "Malibu"
+          ],
+          "years": {
+            "from": 2012,
+            "to": 2025
+          }
+        },
+        {
+          "make": "Chevrolet",
+          "models": [
+            "SS"
+          ],
+          "years": {
+            "from": 2014,
+            "to": 2017
+          }
+        },
+        {
+          "make": "Chevrolet",
+          "models": [
+            "Silverado*"
+          ],
+          "years": {
+            "from": 2015,
+            "to": 2021
+          }
+        },
+        {
+          "make": "Chevrolet",
+          "models": [
+            "Sonic"
+          ],
+          "years": {
+            "from": 2012,
+            "to": 2020
+          }
+        },
+        {
+          "make": "Chevrolet",
+          "models": [
+            "Spark"
+          ],
+          "years": {
+            "from": 2013,
+            "to": 2013
+          }
+        },
+        {
+          "make": "Chevrolet",
+          "models": [
+            "Spark"
+          ],
+          "years": {
+            "from": 2016,
+            "to": 2023
+          }
+        },
+        {
+          "make": "Chevrolet",
+          "models": [
+            "Spark EV"
+          ],
+          "years": {
+            "from": 2014,
+            "to": 2016
+          }
+        },
+        {
+          "make": "Chevrolet",
+          "models": [
+            "Suburban"
+          ],
+          "years": {
+            "from": 2015,
+            "to": 2020
+          }
+        },
+        {
+          "make": "Chevrolet",
+          "models": [
+            "Tahoe"
+          ],
+          "years": {
+            "from": 2015,
+            "to": 2020
+          }
+        },
+        {
+          "make": "Chevrolet",
+          "models": [
+            "Trailblazer"
+          ],
+          "years": {
+            "from": 2013,
+            "to": 2014
+          }
+        },
+        {
+          "make": "Chevrolet",
+          "models": [
+            "Trailblazer"
+          ],
+          "years": {
+            "from": 2021,
+            "to": 2027
+          }
+        },
+        {
+          "make": "Chevrolet",
+          "models": [
+            "Traverse"
+          ],
+          "years": {
+            "from": 2018,
+            "to": 2023
+          }
+        },
+        {
+          "make": "Chevrolet",
+          "models": [
+            "Trax"
+          ],
+          "years": {
+            "from": 2013,
+            "to": 2022
+          }
+        },
+        {
+          "make": "Chevrolet",
+          "models": [
+            "Trax"
+          ],
+          "years": {
+            "from": 2024,
+            "to": 2026
+          }
+        },
+        {
+          "make": "Chevrolet",
+          "models": [
+            "Volt"
+          ],
+          "years": {
+            "from": 2011,
+            "to": 2019
+          }
+        },
+        {
+          "make": "GMC",
+          "models": [
+            "Acadia"
+          ],
+          "years": {
+            "from": 2018,
+            "to": 2023
+          }
+        },
+        {
+          "make": "GMC",
+          "models": [
+            "Canyon"
+          ],
+          "years": {
+            "from": 2015,
+            "to": 2022
+          }
+        },
+        {
+          "make": "GMC",
+          "models": [
+            "Sierra*"
+          ],
+          "years": {
+            "from": 2014,
+            "to": 2021
+          }
+        },
+        {
+          "make": "GMC",
+          "models": [
+            "Terrain"
+          ],
+          "years": {
+            "from": 2010,
+            "to": 2024
+          }
+        },
+        {
+          "make": "GMC",
+          "models": [
+            "Yukon"
+          ],
+          "years": {
+            "from": 2015,
+            "to": 2020
+          }
+        },
+        {
+          "make": "GMC",
+          "models": [
+            "Yukon XL"
+          ],
+          "years": {
+            "from": 2015,
+            "to": 2020
+          }
+        }
+      ],
+      "tested": []
+    },
+    {
+      "id": "gm.dsmm.steering_column.cpid27",
+      "name": "Steering column",
+      "module": "DSMM",
+      "category": "body",
+      "summary": "Tilt up / down or telescope forward / rearward for one second.",
+      "file": "gm_dsmm_steering_column_cpid27",
+      "applies_to": [
+        {
+          "make": "Buick",
+          "models": [
+            "Enclave"
+          ],
+          "years": {
+            "from": 2018,
+            "to": 2024
+          }
+        },
+        {
+          "make": "Buick",
+          "models": [
+            "Encore"
+          ],
+          "years": {
+            "from": 2023,
+            "to": 2024
+          }
+        },
+        {
+          "make": "Buick",
+          "models": [
+            "Encore GX"
+          ],
+          "years": {
+            "from": 2025,
+            "to": 2026
+          }
+        },
+        {
+          "make": "Buick",
+          "models": [
+            "Envision"
+          ],
+          "years": {
+            "from": 2016,
+            "to": 2020
+          }
+        },
+        {
+          "make": "Buick",
+          "models": [
+            "LaCrosse"
+          ],
+          "years": {
+            "from": 2014,
+            "to": 2019
+          }
+        },
+        {
+          "make": "Buick",
+          "models": [
+            "Regal"
+          ],
+          "years": {
+            "from": 2018,
+            "to": 2020
+          }
+        },
+        {
+          "make": "Cadillac",
+          "models": [
+            "ATS"
+          ],
+          "years": {
+            "from": 2013,
+            "to": 2019
+          }
+        },
+        {
+          "make": "Cadillac",
+          "models": [
+            "CT6"
+          ],
+          "years": {
+            "from": 2016,
+            "to": 2020
+          }
+        },
+        {
+          "make": "Cadillac",
+          "models": [
+            "CTS"
+          ],
+          "years": {
+            "from": 2016,
+            "to": 2019
+          }
+        },
+        {
+          "make": "Cadillac",
+          "models": [
+            "ELR"
+          ],
+          "years": {
+            "from": 2014,
+            "to": 2016
+          }
+        },
+        {
+          "make": "Cadillac",
+          "models": [
+            "Escalade"
+          ],
+          "years": {
+            "from": 2015,
+            "to": 2020
+          }
+        },
+        {
+          "make": "Cadillac",
+          "models": [
+            "Escalade ESV"
+          ],
+          "years": {
+            "from": 2015,
+            "to": 2020
+          }
+        },
+        {
+          "make": "Cadillac",
+          "models": [
+            "SRX"
+          ],
+          "years": {
+            "from": 2013,
+            "to": 2016
+          }
+        },
+        {
+          "make": "Cadillac",
+          "models": [
+            "XT4"
+          ],
+          "years": {
+            "from": 2019,
+            "to": 2023
+          }
+        },
+        {
+          "make": "Cadillac",
+          "models": [
+            "XT5"
+          ],
+          "years": {
+            "from": 2017,
+            "to": 2026
+          }
+        },
+        {
+          "make": "Cadillac",
+          "models": [
+            "XT6"
+          ],
+          "years": {
+            "from": 2020,
+            "to": 2025
+          }
+        },
+        {
+          "make": "Cadillac",
+          "models": [
+            "XTS"
+          ],
+          "years": {
+            "from": 2013,
+            "to": 2020
+          }
+        },
+        {
+          "make": "Chevrolet",
+          "models": [
+            "Blazer"
+          ],
+          "years": {
+            "from": 2019,
+            "to": 2023
+          }
+        },
+        {
+          "make": "Chevrolet",
+          "models": [
+            "Camaro"
+          ],
+          "years": {
+            "from": 2016,
+            "to": 2024
+          }
+        },
+        {
+          "make": "Chevrolet",
+          "models": [
+            "Corvette"
+          ],
+          "years": {
+            "from": 2014,
+            "to": 2019
+          }
+        },
+        {
+          "make": "Chevrolet",
+          "models": [
+            "Equinox"
+          ],
+          "years": {
+            "from": 2018,
+            "to": 2023
+          }
+        },
+        {
+          "make": "Chevrolet",
+          "models": [
+            "Impala"
+          ],
+          "years": {
+            "from": 2017,
+            "to": 2020
+          }
+        },
+        {
+          "make": "Chevrolet",
+          "models": [
+            "Malibu"
+          ],
+          "years": {
+            "from": 2017,
+            "to": 2025
+          }
+        },
+        {
+          "make": "Chevrolet",
+          "models": [
+            "SS"
+          ],
+          "years": {
+            "from": 2014,
+            "to": 2017
+          }
+        },
+        {
+          "make": "Chevrolet",
+          "models": [
+            "Silverado*"
+          ],
+          "years": {
+            "from": 2015,
+            "to": 2021
+          }
+        },
+        {
+          "make": "Chevrolet",
+          "models": [
+            "Suburban"
+          ],
+          "years": {
+            "from": 2015,
+            "to": 2020
+          }
+        },
+        {
+          "make": "Chevrolet",
+          "models": [
+            "Tahoe"
+          ],
+          "years": {
+            "from": 2015,
+            "to": 2020
+          }
+        },
+        {
+          "make": "Chevrolet",
+          "models": [
+            "Traverse"
+          ],
+          "years": {
+            "from": 2018,
+            "to": 2023
+          }
+        },
+        {
+          "make": "GMC",
+          "models": [
+            "Acadia"
+          ],
+          "years": {
+            "from": 2018,
+            "to": 2023
+          }
+        },
+        {
+          "make": "GMC",
+          "models": [
+            "Sierra*"
+          ],
+          "years": {
+            "from": 2014,
+            "to": 2021
+          }
+        },
+        {
+          "make": "GMC",
+          "models": [
+            "Terrain"
+          ],
+          "years": {
+            "from": 2018,
+            "to": 2024
+          }
+        },
+        {
+          "make": "GMC",
+          "models": [
+            "Yukon"
+          ],
+          "years": {
+            "from": 2015,
+            "to": 2020
+          }
+        },
+        {
+          "make": "GMC",
+          "models": [
+            "Yukon XL"
+          ],
+          "years": {
+            "from": 2015,
+            "to": 2020
+          }
+        }
+      ],
+      "tested": [
+        {
+          "vin": "1GKKNXLS6LZ120437",
+          "year": 2020,
+          "make": "GMC",
+          "model": "Acadia",
+          "status": "confirmed",
+          "date": "2026-11-13"
+        }
+      ]
+    },
+    {
+      "id": "gm.dsmm.adjustable_pedals.cpid01",
+      "name": "Adjustable pedals",
+      "module": "DSMM",
+      "category": "body",
+      "summary": "Move the pedals forward or rearward for one second.",
+      "file": "gm_dsmm_adjustable_pedals_cpid01",
+      "applies_to": [
+        {
+          "make": "Buick",
+          "models": [
+            "Enclave"
+          ],
+          "years": {
+            "from": 2018,
+            "to": 2024
+          }
+        },
+        {
+          "make": "Buick",
+          "models": [
+            "Encore"
+          ],
+          "years": {
+            "from": 2023,
+            "to": 2024
+          }
+        },
+        {
+          "make": "Buick",
+          "models": [
+            "Encore GX"
+          ],
+          "years": {
+            "from": 2025,
+            "to": 2026
+          }
+        },
+        {
+          "make": "Buick",
+          "models": [
+            "Envision"
+          ],
+          "years": {
+            "from": 2016,
+            "to": 2020
+          }
+        },
+        {
+          "make": "Buick",
+          "models": [
+            "LaCrosse"
+          ],
+          "years": {
+            "from": 2015,
+            "to": 2019
+          }
+        },
+        {
+          "make": "Buick",
+          "models": [
+            "Regal"
+          ],
+          "years": {
+            "from": 2018,
+            "to": 2020
+          }
+        },
+        {
+          "make": "Cadillac",
+          "models": [
+            "ATS"
+          ],
+          "years": {
+            "from": 2013,
+            "to": 2013
+          }
+        },
+        {
+          "make": "Cadillac",
+          "models": [
+            "ATS"
+          ],
+          "years": {
+            "from": 2015,
+            "to": 2019
+          }
+        },
+        {
+          "make": "Cadillac",
+          "models": [
+            "CT6"
+          ],
+          "years": {
+            "from": 2016,
+            "to": 2020
+          }
+        },
+        {
+          "make": "Cadillac",
+          "models": [
+            "CTS"
+          ],
+          "years": {
+            "from": 2015,
+            "to": 2019
+          }
+        },
+        {
+          "make": "Cadillac",
+          "models": [
+            "ELR"
+          ],
+          "years": {
+            "from": 2015,
+            "to": 2016
+          }
+        },
+        {
+          "make": "Cadillac",
+          "models": [
+            "Escalade"
+          ],
+          "years": {
+            "from": 2014,
+            "to": 2020
+          }
+        },
+        {
+          "make": "Cadillac",
+          "models": [
+            "Escalade ESV"
+          ],
+          "years": {
+            "from": 2014,
+            "to": 2020
+          }
+        },
+        {
+          "make": "Cadillac",
+          "models": [
+            "SRX"
+          ],
+          "years": {
+            "from": 2013,
+            "to": 2013
+          }
+        },
+        {
+          "make": "Cadillac",
+          "models": [
+            "SRX"
+          ],
+          "years": {
+            "from": 2015,
+            "to": 2016
+          }
+        },
+        {
+          "make": "Cadillac",
+          "models": [
+            "XT4"
+          ],
+          "years": {
+            "from": 2019,
+            "to": 2023
+          }
+        },
+        {
+          "make": "Cadillac",
+          "models": [
+            "XT5"
+          ],
+          "years": {
+            "from": 2017,
+            "to": 2026
+          }
+        },
+        {
+          "make": "Cadillac",
+          "models": [
+            "XT6"
+          ],
+          "years": {
+            "from": 2020,
+            "to": 2025
+          }
+        },
+        {
+          "make": "Cadillac",
+          "models": [
+            "XTS"
+          ],
+          "years": {
+            "from": 2013,
+            "to": 2013
+          }
+        },
+        {
+          "make": "Cadillac",
+          "models": [
+            "XTS"
+          ],
+          "years": {
+            "from": 2015,
+            "to": 2020
+          }
+        },
+        {
+          "make": "Chevrolet",
+          "models": [
+            "Blazer"
+          ],
+          "years": {
+            "from": 2019,
+            "to": 2023
+          }
+        },
+        {
+          "make": "Chevrolet",
+          "models": [
+            "Camaro"
+          ],
+          "years": {
+            "from": 2016,
+            "to": 2024
+          }
+        },
+        {
+          "make": "Chevrolet",
+          "models": [
+            "Corvette"
+          ],
+          "years": {
+            "from": 2015,
+            "to": 2019
+          }
+        },
+        {
+          "make": "Chevrolet",
+          "models": [
+            "Equinox"
+          ],
+          "years": {
+            "from": 2018,
+            "to": 2023
+          }
+        },
+        {
+          "make": "Chevrolet",
+          "models": [
+            "Impala"
+          ],
+          "years": {
+            "from": 2017,
+            "to": 2020
+          }
+        },
+        {
+          "make": "Chevrolet",
+          "models": [
+            "Malibu"
+          ],
+          "years": {
+            "from": 2017,
+            "to": 2025
+          }
+        },
+        {
+          "make": "Chevrolet",
+          "models": [
+            "SS"
+          ],
+          "years": {
+            "from": 2015,
+            "to": 2017
+          }
+        },
+        {
+          "make": "Chevrolet",
+          "models": [
+            "Silverado*"
+          ],
+          "years": {
+            "from": 2015,
+            "to": 2021
+          }
+        },
+        {
+          "make": "Chevrolet",
+          "models": [
+            "Suburban"
+          ],
+          "years": {
+            "from": 2014,
+            "to": 2020
+          }
+        },
+        {
+          "make": "Chevrolet",
+          "models": [
+            "Tahoe"
+          ],
+          "years": {
+            "from": 2014,
+            "to": 2020
+          }
+        },
+        {
+          "make": "Chevrolet",
+          "models": [
+            "Traverse"
+          ],
+          "years": {
+            "from": 2018,
+            "to": 2023
+          }
+        },
+        {
+          "make": "GMC",
+          "models": [
+            "Acadia"
+          ],
+          "years": {
+            "from": 2018,
+            "to": 2023
+          }
+        },
+        {
+          "make": "GMC",
+          "models": [
+            "Sierra*"
+          ],
+          "years": {
+            "from": 2015,
+            "to": 2021
+          }
+        },
+        {
+          "make": "GMC",
+          "models": [
+            "Terrain"
+          ],
+          "years": {
+            "from": 2018,
+            "to": 2024
+          }
+        },
+        {
+          "make": "GMC",
+          "models": [
+            "Yukon"
+          ],
+          "years": {
+            "from": 2014,
+            "to": 2020
+          }
+        },
+        {
+          "make": "GMC",
+          "models": [
+            "Yukon XL"
+          ],
+          "years": {
+            "from": 2014,
+            "to": 2020
+          }
+        }
+      ],
+      "tested": []
+    },
+    {
+      "id": "bmw.bdc.battery_registration.f300",
+      "name": "Battery registration",
+      "module": "BDC",
+      "category": "battery",
+      "summary": "Register a new 12 V battery with the body domain controller (routine F300). Electric BMWs with no engine controller.",
+      "file": "bmw_bdc_battery_registration_f300",
+      "applies_to": [
+        {
+          "make": "BMW",
+          "models": [
+            "i4",
+            "i5",
+            "i7",
+            "iX"
+          ],
+          "years": {
+            "from": 2022,
+            "to": 2026
+          }
+        }
+      ],
+      "tested": []
+    },
+    {
+      "id": "bmw.dme.battery_registration.f300",
+      "name": "Battery registration",
+      "module": "DME",
+      "category": "battery",
+      "summary": "Register a new 12 V battery with the engine controller (DME 8, routine F300). G-series BMW and MINI from 2018.",
+      "file": "bmw_dme_battery_registration_f300",
+      "applies_to": [
+        {
+          "make": "BMW",
+          "models": [
+            "*"
+          ],
+          "years": {
+            "from": 2018,
+            "to": 2026
+          },
+          "exclude_models": [
+            "i3",
+            "i4",
+            "i5",
+            "i7",
+            "i8",
+            "iX",
+            "iX1",
+            "iX3",
+            "M5",
+            "M8"
+          ]
+        },
+        {
+          "make": "MINI",
+          "models": [
+            "*"
+          ],
+          "years": {
+            "from": 2018,
+            "to": 2026
+          }
+        },
+        {
+          "make": "Rolls-Royce",
+          "models": [
+            "Cullinan",
+            "Ghost",
+            "Phantom"
+          ],
+          "years": {
+            "from": 2018,
+            "to": 2026
+          }
+        }
+      ],
+      "tested": []
+    },
+    {
+      "id": "bmw.dme.battery_registration_lithium.f300",
+      "name": "Lithium battery registration",
+      "module": "DME",
+      "category": "battery",
+      "summary": "Register a new 12 V lithium battery on the M5 / M8 (F90-F93): checks the battery electronics, registers (F300) and restarts the engine controller.",
+      "file": "bmw_dme_battery_registration_lithium_f300",
+      "applies_to": [
+        {
+          "make": "BMW",
+          "models": [
+            "M5",
+            "M8",
+            "M8 Gran Coupe"
+          ],
+          "years": {
+            "from": 2018,
+            "to": 2025
+          }
+        }
+      ],
+      "tested": []
+    },
+    {
+      "id": "bmw.dme.battery_registration_dual_storage.f329",
+      "name": "Lithium battery registration (dual storage)",
+      "module": "DME",
+      "category": "battery",
+      "summary": "Register a new 12 V lithium battery in the dual storage system (lithium next to lead-acid), routine F329.",
+      "file": "bmw_dme_battery_registration_dual_storage_f329",
+      "applies_to": [
+        {
+          "make": "BMW",
+          "models": [
+            "228i*",
+            "230i*",
+            "330i*",
+            "M340i*",
+            "430i*",
+            "M440i*",
+            "530i*",
+            "540i*",
+            "740i*",
+            "740Li*",
+            "840i*",
+            "X3*",
+            "X4*",
+            "X5*",
+            "X6*",
+            "X7*",
+            "Z4*"
+          ],
+          "years": {
+            "from": 2019,
+            "to": 2026
+          }
+        }
+      ],
+      "tested": []
+    },
+    {
+      "id": "bmw.dme.additional_battery.f301_f302",
+      "name": "Additional battery registration",
+      "module": "DME",
+      "category": "battery",
+      "summary": "Reset the additional battery's adaptation (F301) and register its change (F302), for engine controllers with an additional energy store.",
+      "file": "bmw_dme_additional_battery_f301_f302",
+      "applies_to": [
+        {
+          "make": "BMW",
+          "models": [
+            "330e*",
+            "530e*",
+            "745e*",
+            "745Le*",
+            "X3 xDrive30e*",
+            "X5 xDrive45e*",
+            "X5 xDrive50e*",
+            "i8"
+          ],
+          "years": {
+            "from": 2019,
+            "to": 2026
+          }
+        }
+      ],
+      "tested": []
+    },
+    {
+      "id": "bmw.dme.battery_registration.f030",
+      "name": "Battery registration",
+      "module": "DME",
+      "category": "battery",
+      "summary": "Register a new battery with a UDS engine controller from before DME 8 (routine F030). F-series, i3, i8, MINI F56 2014-2018.",
+      "file": "bmw_dme_battery_registration_f030",
+      "applies_to": [
+        {
+          "make": "BMW",
+          "models": [
+            "*"
+          ],
+          "years": {
+            "from": 2009,
+            "to": 2019
+          },
+          "exclude_models": [
+            "i4",
+            "i5",
+            "i7",
+            "i8",
+            "iX",
+            "iX1",
+            "iX3",
+            "i8"
+          ]
+        },
+        {
+          "make": "BMW",
+          "models": [
+            "i3",
+            "i8"
+          ],
+          "years": {
+            "from": 2014,
+            "to": 2022
+          }
+        },
+        {
+          "make": "MINI",
+          "models": [
+            "*"
+          ],
+          "years": {
+            "from": 2014,
+            "to": 2018
+          }
+        }
+      ],
+      "tested": []
+    },
+    {
+      "id": "bmw.dme.battery_registration.kwp3130",
+      "name": "Battery registration",
+      "module": "DME",
+      "category": "battery",
+      "summary": "Register a new battery with a KWP2000 engine controller (31 30, first block 00 10 00). E-series and MINI R5x on D-CAN.",
+      "file": "bmw_dme_battery_registration_kwp3130",
+      "applies_to": [
+        {
+          "make": "BMW",
+          "models": [
+            "*"
+          ],
+          "years": {
+            "from": 2007,
+            "to": 2013
+          }
+        },
+        {
+          "make": "MINI",
+          "models": [
+            "*"
+          ],
+          "years": {
+            "from": 2007,
+            "to": 2015
+          }
+        }
+      ],
+      "tested": []
+    },
+    {
+      "id": "bmw.dme.battery_registration.kwp_m",
+      "name": "Battery registration (M engine)",
+      "module": "DME",
+      "category": "battery",
+      "summary": "Register a new battery with the E60 M5 / E9x M3 engine controller (MSS60 / MS S65).",
+      "file": "bmw_dme_battery_registration_kwp_m",
+      "applies_to": [
+        {
+          "make": "BMW",
+          "models": [
+            "M5",
+            "M6"
+          ],
+          "years": {
+            "from": 2006,
+            "to": 2010
+          }
+        },
+        {
+          "make": "BMW",
+          "models": [
+            "M3"
+          ],
+          "years": {
+            "from": 2008,
+            "to": 2013
+          }
+        }
+      ],
+      "tested": []
+    },
+    {
+      "id": "bmw.pm.battery_registration.3b02",
+      "name": "Battery registration (power module)",
+      "module": "PM",
+      "category": "battery",
+      "summary": "Tell the E65 / E66 power module the battery was changed (3B 02 01). K-line.",
+      "file": "bmw_pm_battery_registration_3b02",
+      "applies_to": [
+        {
+          "make": "BMW",
+          "models": [
+            "745i",
+            "745Li",
+            "750i",
+            "750Li",
+            "760i",
+            "760Li",
+            "7 Series*"
+          ],
+          "years": {
+            "from": 2002,
+            "to": 2008
+          }
+        }
+      ],
+      "tested": []
+    },
+    {
+      "id": "vw.gateway.battery_adaptation.2a31",
+      "name": "Battery adaptation",
+      "module": "Gateway",
+      "category": "battery",
+      "summary": "Write the new battery's capacity, type, maker and serial to the gateway (2A31), after the gateway login. MQB Volkswagen before SFD.",
+      "file": "vw_gateway_battery_adaptation_2a31",
+      "applies_to": [
+        {
+          "make": "Volkswagen",
+          "models": [
+            "*"
+          ],
+          "years": {
+            "from": 2015,
+            "to": 2020
+          },
+          "exclude_models": [
+            "ID.4",
+            "ID.Buzz",
+            "e-Golf"
+          ]
+        }
+      ],
+      "tested": []
+    },
+    {
+      "id": "audi.gateway.battery_adaptation.2a31",
+      "name": "Battery adaptation",
+      "module": "Gateway",
+      "category": "battery",
+      "summary": "Write the new battery's capacity, type, maker and serial to the gateway (2A31). Audi MQB / MLB evo UDS gateways before SFD.",
+      "file": "audi_gateway_battery_adaptation_2a31",
+      "applies_to": [
+        {
+          "make": "Audi",
+          "models": [
+            "*"
+          ],
+          "years": {
+            "from": 2017,
+            "to": 2023
+          },
+          "exclude_models": [
+            "e-tron*",
+            "Q4 e-tron*"
+          ]
+        }
+      ],
+      "tested": []
+    }
+  ]
+}

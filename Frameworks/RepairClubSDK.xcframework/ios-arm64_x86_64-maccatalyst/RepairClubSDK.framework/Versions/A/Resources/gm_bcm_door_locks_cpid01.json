@@ -1,0 +1,97 @@
+{
+  "schema_version": "0.1-draft",
+  "id": "gm.bcm.door_locks.cpid01",
+  "name": "Door locks",
+  "category": "body",
+  "summary": "Lock all doors, unlock the driver door or unlock the passenger doors.",
+  "source": "vehicle_param_workspace/routines/gm/2020_acadia/controls.csv",
+  "module": {
+    "index": 21,
+    "ecu_id": 33,
+    "name": "Body Control Module",
+    "technical_name": "BCM",
+    "request_id": "0x241",
+    "reply_id": "0x541",
+    "reply_id_mask": "0x0ff",
+    "gateway_byte": 0,
+    "gateway_type": 0,
+    "options_bitmask": "0x0",
+    "accessory_byte": "0x0",
+    "gw_request_id": null,
+    "gw_reply_id": null,
+    "associated_bus": 0,
+    "timeout": 300,
+    "data": null
+  },
+  "bus": {
+    "index": 0,
+    "bus_id": 2,
+    "type": "CAN",
+    "bitrate": "500000",
+    "addr_width": 11,
+    "high_pin": 6,
+    "low_pin": 14,
+    "obd_type": "functional",
+    "obd_type_ext": "COMM_ACTIVE11BIT",
+    "keywords": null,
+    "request_minimum_delay": 200,
+    "request_attemps": 1,
+    "bus_settings": 0
+  },
+  "preconditions": [
+    "Ignition on, engine off.",
+    "Park, parking brake set.",
+    "Driver window down and key fob in the cab."
+  ],
+  "warnings": [
+    "Make sure you can get out when done.Avoid being entrapped with licked doors."
+  ],
+  "session": {
+    "request": "10 03",
+    "positive_prefix": "50",
+    "keepalive": {
+      "request": "3E",
+      "interval_ms": 2000,
+      "expects_reply": true
+    },
+    "exit": {
+      "request": "20",
+      "positive_prefix": "60"
+    }
+  },
+  "control": {
+    "request": "AE 01 {value} {value} 00 00 00",
+    "positive_prefix": "EE 01",
+    "input": {
+      "type": "choice",
+      "options": [
+        {
+          "value": "01",
+          "label": "Lock all"
+        },
+        {
+          "value": "04",
+          "label": "Unlock driver"
+        },
+        {
+          "value": "02",
+          "label": "Unlock passengers"
+        }
+      ]
+    },
+    "hold": {
+      "mode": "pulse",
+      "ms": 250
+    },
+    "release": {
+      "request": "AE 01 {value} 00 00 00 00",
+      "positive_prefix": "EE 01"
+    }
+  },
+  "nrc": {
+    "12": "Wrong length or format. The control bytes may be wrong for this module; record it.",
+    "22": "Conditions not correct. Check the preconditions (ignition, gear, speed) and retry once.",
+    "31": "The module rejected this CPID or value (request out of range). Record it: the bytes may be wrong.",
+    "E3": "Device control limits exceeded: the module refused because one of its own limits (speed, voltage, gear) isn't met."
+  }
+}

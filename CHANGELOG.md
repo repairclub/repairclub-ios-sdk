@@ -10,6 +10,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.7.2] - 
+### Added
+- Updates to logging
+- API updates
+### Fixed
+- Network bugs
+
+---
+
 ## [1.7.1] - 
 ### Added
 - Support for new firmware
